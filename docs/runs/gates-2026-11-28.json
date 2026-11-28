@@ -1,9 +1,9 @@
 {
- "base": "http://127.0.0.1:4173",
- "generatedAt": "2026-11-28T16:22:15.704Z",
+ "base": "https://muster-kinnoskis-projects.vercel.app",
+ "generatedAt": "2026-11-28T16:30:13.806Z",
  "failures": [],
  "checks": 202,
- "lcpMs": 288,
+ "lcpMs": 912,
  "axeViolations": 0,
  "passed": true
 }
