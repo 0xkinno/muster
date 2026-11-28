@@ -17,8 +17,14 @@
 - Free names: one per wallet (`Registry:User domain minted`), so the campaign needs three names for three wallets (Payee A, Payee B, Keeper).
 - Oracle staleness limit 12 hours from the measured p90 of 10.9 hours.
 
+## Mainnet (QIE chain 1990)
+- MusterPayroll 0xb59f49ed22d04336ed512f4225667a77d06813b6, verified on Blockscout. Deploy gas 4.36M, 0.0049 QIE.
+- NaivePayroll fixture 0xd5e392614d1bfc08e7f0f44e2ae117332dcc3b01, verified. 0.0014 QIE.
+- Deployed bytecode has no Cancun opcodes. Single mainnet deploy, no reason to redeploy.
+- Free names verified on-chain: errmf334.qie (owner 0xffdf...446F), nqdrv76583.qie (0x30bE...9FA8), zcxhj66987.qie (0x7832...034d).
+
 ## In progress
-- Waiting on the owner: funding, three free names, the GitHub repository.
+- Waiting on the owner: the private keys of the three name-owning wallets, so the campaign can sign repoints and countersigns.
 
 ## Next
 - Phase 4 mainnet deploy and campaign once funded. Phase 5 web app in parallel.

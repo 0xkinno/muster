@@ -27,8 +27,8 @@ Phases from MUSTER_BUILD_INSTRUCTION Section 14. A box is ticked only when the w
 - [x] `make proof-local` reproduces S1 to S15 on the fork with no keys and no money (the 10-minute judge path).
 
 ## Phase 4. Mainnet (ask the owner first; micro-spend rules in 17A)
-- [ ] Dry-run the exact deploy and the full campaign on the fork; print the measured gas and the QIE cost of every step and the total, and send it to the owner with the funding request.
-- [ ] Deploy `MusterPayroll` and the `NaivePayroll` fixture to mainnet with the Payer key; verify both on Blockscout; record addresses and deploy block in `contracts/deployments/1990.json`.
+- [x] Dry-run the exact deploy and the full campaign on the fork; print the measured gas and the QIE cost of every step and the total, and send it to the owner with the funding request.
+- [x] Deploy `MusterPayroll` and the `NaivePayroll` fixture to mainnet with the Payer key; verify both on Blockscout; record addresses and deploy block in `contracts/deployments/1990.json`.
 - [ ] Run `scripts/proof.mjs` on mainnet (Section 9.1) with its hard caps on; write `docs/runs/proof-<date>.json`.
 - [ ] `scripts/facts.mjs` writes `docs/FACTS.json`; `PROOF.md` and `EVIDENCE.md` written from it.
 

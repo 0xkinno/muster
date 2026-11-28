@@ -22,7 +22,8 @@ async function main() {
   let targets = [];
   const ai = args.indexOf("--address");
   if (ai >= 0) {
-    const rpc = args[args.indexOf("--rpc") + 1] || "https://rpc1mainnet.qie.digital/";
+    const ri = args.indexOf("--rpc");
+    const rpc = ri >= 0 ? args[ri + 1] : "https://rpc1mainnet.qie.digital/";
     const r = await fetch(rpc, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getCode", params: [args[ai + 1], "latest"] }) });
     targets.push({ name: args[ai + 1], hex: (await r.json()).result });
   } else {
