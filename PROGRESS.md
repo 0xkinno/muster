@@ -23,6 +23,12 @@
 - Deployed bytecode has no Cancun opcodes. Single mainnet deploy, no reason to redeploy.
 - Free names verified on-chain: errmf334.qie (owner 0xffdf...446F), nqdrv76583.qie (0x30bE...9FA8), zcxhj66987.qie (0x7832...034d).
 
+## Web (live)
+- Site: https://muster-kinnoskis-projects.vercel.app (Vercel project `muster`, linked to 0xkinno/muster, root `web/`, deployment protection off so judges can open it).
+- Env vars set on Vercel: VITE_CHAIN, VITE_MUSTER_ADDRESS, VITE_DEPLOY_BLOCK, QIE_RPC, TEAM_WALLETS, VITE_TEAM_WALLETS. No keys on Vercel.
+- API live and checked against mainnet: /api/stats, /api/name/:n, /api/mcp (check_payee, explain_hold, list_holds, prepare_run).
+- Built, not yet driven in a browser with a wallet: /app, /me, /p/:name. Playwright e2e is Phase 10.
+
 ## In progress
 - Waiting on the owner: the private keys of the three name-owning wallets, so the campaign can sign repoints and countersigns.
 

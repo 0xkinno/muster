@@ -34,16 +34,16 @@ Phases from MUSTER_BUILD_INSTRUCTION Section 14. A box is ticked only when the w
 
 ## Phase 4B. Wire the deployed contract into the app (every function, end to end)
 - [ ] `scripts/export-abi.mjs` copies the compiled ABI from `contracts/out/` into `web/src/abi/muster.ts` (typed `as const`); CI fails if it drifts from the build.
-- [ ] `web/src/config/deployments.ts` reads `contracts/deployments/<chainId>.json` at build time (address, deploy block, QIE addresses); env vars only override. One switch `VITE_CHAIN` picks fork or mainnet.
+- [x] `web/src/config/deployments.ts` reads `contracts/deployments/<chainId>.json` at build time (address, deploy block, QIE addresses); env vars only override. One switch `VITE_CHAIN` picks fork or mainnet.
 - [ ] A wiring table in `docs/WIRING.md`: every contract function and event, the screen and button that calls or shows it, the hook file, and the test that proves it. Rows: `seal`, `sealBatch`, `preview`, `pay`, `payWithQie`, `countersign`, `reconfirm`, `cancel`, `setStanding`, `runStanding`, `stopStanding`, `setCooling`, `approve` (QUSDC), and events `Sealed`, `Paid`, `Held`, `Countersigned`, `Reconfirmed`, `Cancelled`, `RunExecuted`, `StandingRun`. No row may be empty.
 - [ ] Each write goes through one `useMusterWrite` hook: simulate with the real sender, estimate with our own client, send with explicit gas (QIE Wallet workaround), wait for the receipt, decode events into UI state, decode errors into one sentence.
 - [ ] Each read uses viem `multicall` where possible and `getLogs` from the deploy block in chunks of at most 5,000 blocks with RPC rotation.
 - [ ] Playwright on the fork clicks every row of `WIRING.md` and asserts the chain state changed as expected (balance, hold status, seal). Then a read-only Playwright pass against mainnet checks every page loads real data from the deployed address with zero console errors.
 
 ## Phase 5. Web app core
-- [ ] Vite + React + TS + Tailwind + Framer Motion + viem scaffold; chain config; wallet (Section 7) with gas workaround; tx progress sheet; error decoder.
+- [x] Vite + React + TS + Tailwind + Framer Motion + viem scaffold; chain config; wallet (Section 7) with gas workaround; tx progress sheet; error decoder.
 - [ ] `/check` (seal card for any name, live), `/app` payees, new run with preview, run receipt, holds, standing payroll; `/me` payee view; `/p/:name`.
-- [ ] Payslip PDF, CSV and pain.001 builders with tests.
+- [x] Payslip PDF, CSV and pain.001 builders with tests.
 
 ## Phase 6. Design system and landing (Section 10)
 - [ ] `DESIGN.md`, fonts self-hosted, tokens, mark, wordmark, favicon, OG image.
