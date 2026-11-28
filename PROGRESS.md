@@ -1,13 +1,24 @@
 # PROGRESS
 
 ## Done
-- Phase 0 started: repo initialised, identity set to 0xkinno, guardrails added.
+- Phase 0: repo, authorship guardrails (author and committer 0xkinno only), gitignored reference clones (14), rules extract with live FAQ and judging weights.
+- Phase 1: platform probe against mainnet, PLATFORM_PROBE.md answers all seven questions, SPONSOR_INTEL.md.
+- Phase 2: contracts (QieIdLens, AddrParse, QieName, MusterPayroll, NaivePayroll fixture), 176 tests (162 unit, fuzz, invariant; 14 fork), coverage 99.2% lines and 98.1% branches on MusterPayroll, no Cancun opcodes, runtime size 19.5 KB.
+- Phase 3: `make fork`, `make deploy-local`, `make proof-local`. S1 to S15 reproduce on the fork (33 transactions, 0.27 QUSDC moved). The seeding of names lives in the preflight of `scripts/proof.mjs`.
+
+## Measured (fork, real QIE ID contracts)
+- Deploy: MusterPayroll 4.36M gas, NaivePayroll 1.20M gas. At 1.1 gwei that is about 0.006 QIE for both.
+- Seal 158K gas per name in a batch of 50. Paid line 90K gas. Held line 238K gas. Countersign 244K. Cancel 55K.
+- A 50 line run: 4.5M gas when all pay, 11.9M when all are held. Block gas limit is 4.29 billion, so the 50 line cap is a product choice, not a limit.
+
+## Decisions
+- Cooling bounds are 5 minutes to 7 days (default 24 hours), because the plan asks for both a 1 hour floor and a 10 minute demo cooling.
+- `reconfirm` takes the address the payer saw, and `countersign` and `reconfirm` take the name, so the contract never stores name strings.
+- Free names: one per wallet (`Registry:User domain minted`), so the campaign needs three names for three wallets (Payee A, Payee B, Keeper).
+- Oracle staleness limit 12 hours from the measured p90 of 10.9 hours.
 
 ## In progress
-- Phase 0 remaining: reference clones (done, gitignored), RULES_EXTRACT.md, lane map.
+- Waiting on the owner: funding, three free names, the GitHub repository.
 
 ## Next
-- Phase 1: platform probe against QIE Mainnet.
-
-## Notes
-- Foundry 1.7.1 installed from npm packages (GitHub release downloads are not reachable from this build host).
+- Phase 4 mainnet deploy and campaign once funded. Phase 5 web app in parallel.

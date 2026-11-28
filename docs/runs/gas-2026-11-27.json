@@ -1,0 +1,83 @@
+{
+ "generatedAt": "2026-11-27T20:36:24.513Z",
+ "forkGasPriceWei": "1000000938",
+ "rows": [
+  {
+   "label": "sealBatch 1",
+   "lines": 1,
+   "gasUsed": "234394",
+   "gasPerLine": 234394,
+   "costQieAtForkPrice": 0.000234394219861572
+  },
+  {
+   "label": "pay 1 paid lines",
+   "lines": 1,
+   "gasUsed": "181351",
+   "gasPerLine": 181351,
+   "costQieAtForkPrice": 0.000181351148889171
+  },
+  {
+   "label": "sealBatch 10",
+   "lines": 10,
+   "gasUsed": "1823733",
+   "gasPerLine": 182373,
+   "costQieAtForkPrice": 0.001823734311264027
+  },
+  {
+   "label": "pay 10 paid lines",
+   "lines": 10,
+   "gasUsed": "1030416",
+   "gasPerLine": 103042,
+   "costQieAtForkPrice": 0.00103041664916208
+  },
+  {
+   "label": "sealBatch 25",
+   "lines": 25,
+   "gasUsed": "4078673",
+   "gasPerLine": 163147,
+   "costQieAtForkPrice": 0.004078675251427496
+  },
+  {
+   "label": "pay 25 paid lines",
+   "lines": 25,
+   "gasUsed": "2328278",
+   "gasPerLine": 93131,
+   "costQieAtForkPrice": 0.002328279126886552
+  },
+  {
+   "label": "sealBatch 50",
+   "lines": 50,
+   "gasUsed": "7881719",
+   "gasPerLine": 157634,
+   "costQieAtForkPrice": 0.007881722341848856
+  },
+  {
+   "label": "pay 50 paid lines",
+   "lines": 50,
+   "gasUsed": "4494152",
+   "gasPerLine": 89883,
+   "costQieAtForkPrice": 0.004494153671824544
+  },
+  {
+   "label": "pay 50 held lines",
+   "lines": 50,
+   "gasUsed": "11911254",
+   "gasPerLine": 238225,
+   "costQieAtForkPrice": 0.011911254095290032
+  },
+  {
+   "label": "cancel 1 hold",
+   "lines": 1,
+   "gasUsed": "55290",
+   "gasPerLine": 55290,
+   "costQieAtForkPrice": 0.00005529000044232
+  },
+  {
+   "label": "countersign 1 hold",
+   "lines": 1,
+   "gasUsed": "243759",
+   "gasPerLine": 243759,
+   "costQieAtForkPrice": 0.000243759001950072
+  }
+ ]
+}

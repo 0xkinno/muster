@@ -20,11 +20,11 @@ Phases from MUSTER_BUILD_INSTRUCTION Section 14. A box is ticked only when the w
 - [x] Foundry project (`solc 0.8.24`, `evm_version = "shanghai"`, `via_ir = true`, fuzz 512).
 - [x] `AddrParse`, `QieIdLens`, interfaces, `MusterPayroll` (Section 5.5), `NaivePayroll` fixture.
 - [x] Unit, fuzz, invariant, fork tests (Section 5.6). `forge test` green, coverage report saved.
-- [ ] Opcode check script; gas per line measured; run size cap set from it.
+- [x] Opcode check script; gas per line measured; run size cap set from it.
 
 ## Phase 3. Local fork end to end
-- [ ] `make fork` (anvil fork, chain 31990), `make deploy-local`, `scripts/seed-local.mjs` that seals names, runs payroll, changes a record on the fork (impersonate the name owner with `anvil_impersonateAccount` and call the metadata setter found in G5), and produces holds.
-- [ ] `make proof-local` reproduces S1 to S15 on the fork with no keys and no money (the 10-minute judge path).
+- [x] `make fork` (anvil fork, chain 31990), `make deploy-local`, `scripts/seed-local.mjs` that seals names, runs payroll, changes a record on the fork (impersonate the name owner with `anvil_impersonateAccount` and call the metadata setter found in G5), and produces holds.
+- [x] `make proof-local` reproduces S1 to S15 on the fork with no keys and no money (the 10-minute judge path).
 
 ## Phase 4. Mainnet (ask the owner first; micro-spend rules in 17A)
 - [ ] Dry-run the exact deploy and the full campaign on the fork; print the measured gas and the QIE cost of every step and the total, and send it to the owner with the funding request.
