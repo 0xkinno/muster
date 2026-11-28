@@ -28,11 +28,12 @@ export const publicClient = createPublicClient({
 export const txUrl = (hash: string) => `${EXPLORER}/tx/${hash}`;
 export const addrUrl = (a: string) => `${EXPLORER}/address/${a}`;
 
-/** The wallet_addEthereumChain payload. */
-export const addChainParams = {
-  chainId: `0x${qieMainnet.id.toString(16)}`,
-  chainName: qieMainnet.name,
-  nativeCurrency: qieMainnet.nativeCurrency,
-  rpcUrls: qieMainnet.rpcUrls.default.http,
+/** The wallet_addEthereumChain payload for a chain. QIE Mainnet in production, the local fork in fork mode. */
+export const addChainFor = (c: typeof qieMainnet | typeof qieFork) => ({
+  chainId: `0x${c.id.toString(16)}`,
+  chainName: c.name,
+  nativeCurrency: c.nativeCurrency,
+  rpcUrls: c.rpcUrls.default.http,
   blockExplorerUrls: [EXPLORER],
-};
+});
+export const addChainParams = addChainFor(chain);

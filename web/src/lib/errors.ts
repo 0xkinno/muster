@@ -42,7 +42,7 @@ export function explain(e: unknown): string {
     const msg = e.shortMessage || e.message;
     if (/user rejected|denied|rejected the request/i.test(msg)) return "You closed the request in your wallet. Nothing was sent.";
     if (/insufficient funds/i.test(msg)) return "Your wallet does not hold enough QIE for gas.";
-    if (/chain|network/i.test(msg) && /mismatch|switch/i.test(msg)) return "Your wallet is on the wrong network. Switch to QIE Mainnet.";
+    if (/does not match the target chain|chain mismatch|wrong network|switch/i.test(msg) || /does not match the target chain/i.test(e.message)) return "Your wallet is on the wrong network. Switch to QIE Mainnet.";
     return msg.split("\n")[0];
   }
   return e instanceof Error ? e.message.split("\n")[0] : "Something went wrong.";

@@ -18,7 +18,7 @@ export default function Me() {
     if (!w.account) return; setBusy(true);
     try { setPaid(await loadPaid({ to: w.account })); setHolds((await loadHolds({ sealedPayTo: w.account })).filter((h) => h.status === 0)); } finally { setBusy(false); }
   }, [w.account]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); const t = setInterval(load, 20_000); return () => clearInterval(t); }, [load]);
 
   async function move(h: HoldRow) {
     await tx.run("Move my pay to my new wallet", [{ label: `Countersign from this wallet to release ${fmtUnits(h.amount, 2)} QUSDC`, address: MUSTER, abi: musterAbi, functionName: "countersign", args: [BigInt(h.id), h.name] }], () => "Released to the address your name shows now. Your signature is the proof it is you.");

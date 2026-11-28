@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
-import { parseEventLogs, type Abi, type TransactionReceipt } from "viem";
+import { encodeFunctionData, parseEventLogs, toHex, type Abi, type TransactionReceipt } from "viem";
 import { publicClient } from "../lib/chain";
 import { explain } from "../lib/errors";
 import { musterAbi } from "../abi/muster";
@@ -17,7 +17,7 @@ const TxCtx = createContext<Ctx | null>(null);
  * One write hook for the whole app. For every step it follows the QIE Wallet workaround:
  * 1. simulate with the real sender, so a refusal is decoded into one sentence before the wallet opens,
  * 2. estimate gas with our own client and the real sender (QIE Wallet drops `from` when it estimates),
- * 3. send through the wallet with explicit gas (estimate x 1.25) so the wallet never estimates.
+ * 3. send through the wallet with explicit gas (estimate x 1.3) so the wallet never estimates.
  */
 export function TxProvider({ children }: { children: ReactNode }) {
   const { walletClient, account } = useWallet();
@@ -35,9 +35,12 @@ export function TxProvider({ children }: { children: ReactNode }) {
       try {
         const base = { account, address: s.address, abi: s.abi as Abi, functionName: s.functionName, args: s.args as unknown[], value: s.value } as const;
         await publicClient.simulateContract(base as never);
-        const est = await publicClient.estimateContractGas(base as never);
+        // Raw eth_estimateGas with the real sender. viem's own estimate came back at about half of what a contract call
+        // needs on QIE mainnet, which made transactions run out of gas, so the raw node answer is used with a 30% margin.
+        const data = encodeFunctionData({ abi: s.abi as Abi, functionName: s.functionName, args: s.args as unknown[] });
+        const est = BigInt((await publicClient.request({ method: "eth_estimateGas", params: [{ from: account, to: s.address, data, ...(s.value ? { value: toHex(s.value) } : {}) }] })) as string);
         rows[i].state = "wallet"; push();
-        const hash = await walletClient.writeContract({ ...base, chain: walletClient.chain, gas: (est * 125n) / 100n } as never);
+        const hash = await walletClient.writeContract({ ...base, chain: walletClient.chain, gas: (est * 130n) / 100n } as never);
         rows[i].state = "pending"; rows[i].hash = hash; push();
         const receipt = await publicClient.waitForTransactionReceipt({ hash, timeout: 120_000 });
         if (receipt.status !== "success") throw new Error("The transaction failed on chain.");

@@ -61,9 +61,9 @@ export default function App() {
         setStatus(out);
       }
       setHolds(await loadHolds({ payer: w.account }));
-    } catch {}
+    } catch (e) { console.error("refresh failed", e); }
   }, [w.account, csv]);
-  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => { refresh(); const t = setInterval(refresh, 20_000); return () => clearInterval(t); }, [refresh]);
 
   // oracle bound for a QIE funded run, shown before signing
   useEffect(() => {
@@ -88,6 +88,11 @@ export default function App() {
 
   async function seal() {
     await tx.run("Seal payees", [{ label: `Seal ${unsealed.length} name${unsealed.length === 1 ? "" : "s"}`, address: MUSTER, abi: musterAbi, functionName: "sealBatch", args: [unsealed.map((l) => l.name)] }], () => "Sealed. Muster read each name from QIE ID and stored what it found.");
+    refresh();
+  }
+
+  async function reseal(name: string) {
+    await tx.run("Confirm a new address", [{ label: `Confirm ${name} as it is now`, address: MUSTER, abi: musterAbi, functionName: "seal", args: [name] }], () => "Confirmed. Muster read the name from QIE ID again and stored what it found.");
     refresh();
   }
 
@@ -161,7 +166,7 @@ export default function App() {
             {lines.length > 0 && (
               <div className="mt-4 overflow-x-auto"><table className="t"><thead><tr><th>Name</th><th>Amount</th><th>Status</th><th>Pays to</th></tr></thead><tbody>
                 {lines.map((l: Line) => { const s = status[l.name]; const c = s ? chipFor(s.verdict, s.found) : { text: "Reading", cls: "chip-info" }; return (
-                  <tr key={l.name + l.amount}><td className="mono">{l.name}</td><td className="num">{fmtUnits(l.amount, 2)}</td><td><span className={`chip ${c.cls}`}>{c.text}</span></td><td>{s?.payTo && s.payTo !== "0x0000000000000000000000000000000000000000" ? <Addr a={s.payTo} /> : <span className="text-slate">none</span>}</td></tr>); })}
+                  <tr key={l.name + l.amount}><td className="mono">{l.name}</td><td className="num">{fmtUnits(l.amount, 2)}</td><td><span className={`chip ${c.cls}`}>{c.text}</span>{s && (s.verdict === 1 || s.verdict === 2) && <button className="underline text-iris text-sm block mt-1" onClick={() => reseal(l.name)}>Confirm new address</button>}</td><td>{s?.payTo && s.payTo !== "0x0000000000000000000000000000000000000000" ? <Addr a={s.payTo} /> : <span className="text-slate">none</span>}</td></tr>); })}
               </tbody></table></div>
             )}
             {unsealed.length > 0 && <button className="btn btn-primary mt-4" onClick={seal}>Seal {unsealed.length} payee{unsealed.length === 1 ? "" : "s"} in one transaction</button>}

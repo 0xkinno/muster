@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import {
   createPublicClient, createWalletClient, http, fallback, defineChain, getAddress, encodeAbiParameters,
-  parseAbiParameters, keccak256, toHex, formatEther, parseEther,
+  parseAbiParameters, keccak256, toHex, formatEther, parseEther, encodeFunctionData,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 
@@ -80,11 +80,14 @@ export const txUrl = (h) => `${EXPLORER}/tx/${h}`;
  */
 export async function write(w, { address, abi, functionName, args = [], value, allowRevert = false, gasFloor }) {
   const account = w.account;
+  const data = encodeFunctionData({ abi, functionName, args });
   let gas;
   try {
     await pub.simulateContract({ account, address, abi, functionName, args, value });
-    gas = await pub.estimateContractGas({ account, address, abi, functionName, args, value });
-    gas = (gas * 125n) / 100n;
+    // The raw eth_estimateGas answer is the reliable one on QIE. viem's own estimate came back about half of the real
+    // need for contract calls on mainnet (21,596 for an ERC-20 approve that needs 46,961), so the call ran out of gas.
+    const hex = await pub.request({ method: "eth_estimateGas", params: [{ from: account.address, to: address, data, ...(value ? { value: toHex(value) } : {}) }] });
+    gas = (BigInt(hex) * 130n) / 100n;
   } catch (e) {
     if (!allowRevert) throw e;
     gas = 400_000n;

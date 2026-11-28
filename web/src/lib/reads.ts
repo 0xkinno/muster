@@ -42,7 +42,8 @@ let cache: { to: bigint; logs: Parsed } | null = null;
 
 /** Reads every Muster event from the deploy block, in chunks of at most 5,000 blocks. The chain is the database. */
 export async function loadEvents(): Promise<Parsed> {
-  const head = await publicClient.getBlockNumber();
+  // cacheTime 0: viem otherwise reuses the block number for about 4 seconds, which hides the block of a transaction just sent
+  const head = await publicClient.getBlockNumber({ cacheTime: 0 });
   const from = cache ? cache.to + 1n : DEPLOYMENT.deployBlock;
   const out: Parsed = cache ? [...cache.logs] : ([] as unknown as Parsed);
   for (let start = from; start <= head; start += CHUNK) {

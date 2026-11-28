@@ -1,0 +1,212 @@
+{
+ "ok": true,
+ "passed": 41,
+ "results": [
+  {
+   "name": "payer page asks for a wallet first",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "QIE Wallet is listed first by rdns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wrong network banner shows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "add network payload was sent after the switch was refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page shows the payer app after connecting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sample payees load and read as not sealed yet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "three names sealed with one transaction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal on chain equals what QIE ID says",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "run 1 paid every payee on chain",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "download .zip works",
+   "ok": true,
+   "detail": "run-2026-11-28-payslips.zip 4903 bytes"
+  },
+  {
+   "name": "payslip zip is a zip of three PDFs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "download .csv works",
+   "ok": true,
+   "detail": "run-2026-11-28.csv 547 bytes"
+  },
+  {
+   "name": "download .xml works",
+   "ok": true,
+   "detail": "run-2026-11-28.pain.001.xml 2514 bytes"
+  },
+  {
+   "name": "pain.001 holds three transactions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "QIE funded run shows the quote, the oracle bound and the price age",
+   "ok": true,
+   "detail": "Swap quote 0.1784 QIE. Oracle bound 0.1821 QIE. Price age 3.7 hours."
+  },
+  {
+   "name": "QIE funded run paid all three from a real QIEDEX swap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a repointed name reads as changed since seal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the changed line was held, nothing went to the new address for that name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "held pay is explained in one sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reconfirm is locked during cooling",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reconfirm stays locked until cooling ends even with the right characters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reconfirm stays locked when the typed characters are wrong",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reconfirm paid the live address",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "disconnect with the power icon",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "payee sees the pay waiting for them",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "countersign from the sealed wallet released the pay",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "incoming pay is listed with a payslip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "payee payslip is a PDF",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "public pay history page lists amounts and dates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cancel refunded the payer exactly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a stale oracle locks the QIE funded run and says why",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "standing payroll is scheduled and listed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "standing payroll stops",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "check page works with no wallet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "an unknown name is explained",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a malformed name is refused with a sentence",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a missing wallet shows the install state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile menu opens as a bottom sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile check and connect work",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every transaction the wallet received carried explicit gas",
+   "ok": true,
+   "detail": "16 sends"
+  },
+  {
+   "name": "no console errors in any page",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "consoleErrors": []
+}
