@@ -46,7 +46,7 @@ Several QIE hackathon repositories report that the wallet's `eth_estimateGas` lo
 
 ## Real data from public QIE ID history
 
-Pre-registered before the scan: the plan commit is the one that adds this section.
+Pre-registered in commit 04539ad, before the scan ran.
 
 Questions:
 1. What share of names have an `evm` record, and how many only have the mint-time currency record?
@@ -54,4 +54,18 @@ Questions:
 3. How many reverse-name claims fail to resolve forward to the same address?
 4. How many names have had a record change event (paid store only)?
 
-Results are written by `scripts/findings.mjs` into `docs/runs/findings-<date>.json` and summarised below when the scan has run.
+## Results
+
+Run by `scripts/findings.mjs` on 2026-11-28. Raw output: `docs/runs/findings-2026-11-28.json`. Scanned 2,051 names read from the registries' mint logs: all 851 paid names and the first 1,200 free names (a sample of the free set, not all of it).
+
+| Question | Answer |
+|---|---|
+| 1. Names with an `evm` record | 1,521 of 2,051 (74.2%) |
+| 1. Names with only the mint-time currency record | 520 (25.4%). QIE's Snap cannot resolve these; QIE's Wallet MCP can. |
+| 1. Names with no record at all | 10 |
+| 2. Payout address differs from the owner | 9 of 2,051 (0.4%). Today almost every name pays its owner, so a changed record is rare and is exactly the case worth catching. |
+| 3. Owners with a reverse name | 347. Of those, 339 have a reverse name that is not the name being checked. A reverse name is a claim, not proof. |
+| 4. Paid names with a record change event | 378 names have at least one event; 59 (15.6%) had their payout record changed to a different address at least once. |
+| 4. Median time between changes | 0.01 days, about a quarter of an hour. Most changes are owners setting a wallet right after minting, not later rotation. |
+
+Reading these honestly: the system is young (launched in 2026), so long-run rotation cannot be measured yet. The finding that holds is structural: a saved address for a `.qie` name can be wrong because the record is live and mutable, and for free names no history exists to check it against. That is the case for a seal.

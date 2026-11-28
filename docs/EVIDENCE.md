@@ -15,8 +15,8 @@ Claim by claim, with where to check it. Numbers come from `docs/FACTS.json`.
 | Paying a line costs a fraction of a cent | $0.000017 per paid line, measured. [PROOF.md](PROOF.md) |
 | The contract has no Cancun opcodes | `scripts/check-opcodes.mjs`, run in CI and against the deployed bytecode |
 | The contract is tested | 176 tests, 99.23% line and 98.08% branch coverage on `MusterPayroll.sol` |
-| The UI works end to end with a wallet | 43 Playwright checks, `scripts/e2e.mjs` |
-| The UI is accessible and responsive | 202 gate checks, 7 axe violations, `scripts/gates.mjs` |
+| The UI works end to end with a wallet | 44 Playwright checks, `scripts/e2e.mjs` |
+| The UI is accessible and responsive | 202 gate checks, 0 axe violations, `scripts/gates.mjs` |
 | Every contract function is reachable from the UI | [WIRING.md](WIRING.md) |
 | No server holds funds or decides anything | the web app reads the chain and prepares transactions. No server holds a key that can move funds. The keeper key holds gas only and no QUSDC |
 

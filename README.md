@@ -232,7 +232,7 @@ The hackathon publishes its weights. Where to look for each:
 |---|---|---|
 | Innovation | 30% | QIE ID is the decision point of a payment, not a label shown next to an address. The payer's confirmation (the seal), a hold when a name moves, and the payee's own countersign form a closed human loop, the on-chain counterpart of the Verification of Payee check banks now run. See [How it works](#how-it-works) and the [proof against a naive contract](#proof-on-mainnet). |
 | Technical quality | 25% | 176 contract tests (unit, fuzz, invariant, and 14 against live QIE contracts), 99.23% line and 98.08% branch coverage on the main contract, no Cancun opcodes, 19.1 KB. [Engineering you can check](#engineering-you-can-check). |
-| User experience | 15% | One screen to run payroll, one tap for a payee to move pay, a held pay explained in one sentence, payslips and an accountant's file as outputs. 43 browser checks drive the real UI. 202 layout checks, 7 accessibility violations, largest paint 280 ms. |
+| User experience | 15% | One screen to run payroll, one tap for a payee to move pay, a held pay explained in one sentence, payslips and an accountant's file as outputs. 44 browser checks drive the real UI. 202 layout checks, 0 accessibility violations, largest paint 288 ms. |
 | Mainnet integration | 15% | Deployed and verified on QIE Mainnet. Seven QIE components, each doing a job, each with a file and line. Fork tests run against the live QIE ID, QUSDC, QIEDEX and oracle contracts. |
 | Business potential | 15% | Payroll repeats monthly by nature, so recurring users and monthly usage, two of QIE's own milestone types, are built in. Every payee needs a `.qie` name, so each run pulls people into QIE ID, QIE Wallet and QUSDC. [MILESTONES.md](MILESTONES.md). |
 
@@ -246,8 +246,8 @@ The site's own five criteria are covered in [JUDGE.md](JUDGE.md).
 | Invariant | the contract's QUSDC balance equals the open holds plus accrued fees, over 512 runs of 128 random actions |
 | Coverage, `MusterPayroll.sol` | 99.23% of lines, 98.08% of branches |
 | Web unit tests | 23 pass |
-| Browser end to end, Playwright Chromium | 43 checks: add network, connect, seal, run, hold, reconfirm, countersign, cancel, QIE-funded run, standing payroll, downloads, disconnect, mobile |
-| Layout and accessibility gates | 202 checks across 7 viewports and 7 pages, 7 axe WCAG 2.2 AA violations |
+| Browser end to end, Playwright Chromium | 44 checks: add network, connect, seal, run, hold, reconfirm, countersign, cancel, QIE-funded run, standing payroll, downloads, disconnect, mobile |
+| Layout and accessibility gates | 202 checks across 7 viewports and 7 pages, 0 axe WCAG 2.2 AA violations |
 | Wallet gas workaround | every transaction the mock QIE Wallet received carried explicit gas |
 
 The browser test uses a mock QIE Wallet announced over EIP-6963 that reproduces the real extension's habit of dropping the sender when it estimates gas. A real-extension pass on mainnet is on the [owner's checklist](docs/EVIDENCE.md).

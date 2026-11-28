@@ -97,7 +97,7 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <Link to="/?tour=1" className="hidden lg:inline-flex btn btn-secondary !min-h-[40px] !px-3 !rounded-lg text-[14px]">Guided tour</Link>
+          <span className="hidden lg:inline-flex"><Link to="/?tour=1" className="btn btn-secondary !min-h-[40px] !px-3 !rounded-lg text-[14px]">Guided tour</Link></span>
           <WalletTab />
           <button className="md:hidden w-10 h-10 grid place-items-center rounded-lg border border-lilac-300 bg-white/70" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
             <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
