@@ -1,6 +1,6 @@
 import { createPublicClient, fallback, http, parseEventLogs, defineChain } from "viem";
-import { musterAbi } from "../src/abi/muster";
-import deployment from "../src/generated/deployment-1990.json";
+import { musterAbi } from "../src/abi/muster.js";
+import { deployment } from "../src/generated/deployment.js";
 
 export const qie = defineChain({
   id: 1990, name: "QIE Mainnet", nativeCurrency: { name: "QIE", symbol: "QIE", decimals: 18 },

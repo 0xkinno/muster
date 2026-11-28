@@ -1,5 +1,5 @@
-import { allEvents, json, TEAM } from "./_lib";
-import { computeStats } from "../src/lib/stats";
+import { allEvents, json, TEAM } from "./_lib.js";
+import { computeStats } from "../src/lib/stats.js";
 
 /** Recomputes the headline numbers from chain logs on request. Durable by nature: totals since the deploy block. */
 export default async function handler(_req: any, res: any) {

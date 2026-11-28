@@ -1,5 +1,5 @@
-import { json, previewName } from "../_lib";
-import { normalizeName } from "../../src/lib/name";
+import { json, previewName } from "../_lib.js";
+import { normalizeName } from "../../src/lib/name.js";
 
 /** Seal preview for any name. Also used by the MCP door. */
 export default async function handler(req: any, res: any) {

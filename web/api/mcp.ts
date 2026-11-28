@@ -1,7 +1,7 @@
 import { encodeFunctionData, stringToHex } from "viem";
-import { allEvents, client, MUSTER, musterAbi, previewName, deployment } from "./_lib";
-import { REASONS } from "../src/lib/errors";
-import { normalizeName } from "../src/lib/name";
+import { allEvents, client, MUSTER, musterAbi, previewName, deployment } from "./_lib.js";
+import { REASONS } from "../src/lib/errors.js";
+import { normalizeName } from "../src/lib/name.js";
 
 /**
  * Muster's read-only MCP door (Streamable HTTP, JSON responses, no keys).
