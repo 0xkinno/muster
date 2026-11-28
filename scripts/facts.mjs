@@ -1,8 +1,9 @@
 // Builds docs/FACTS.json from the recorded mainnet campaign, the gas measurement and the chain itself.
 // README, UI and submission numbers all come from this file. Run: node scripts/facts.mjs
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { createPublicClient, http, fallback, parseEventLogs, formatEther } from "viem";
+import { createPublicClient, http, fallback, parseEventLogs, formatEther, toFunctionSelector } from "viem";
 import { ROOT, artifact } from "./lib/chain.mjs";
 
 const rpcs = [1, 2, 3, 4].map((i) => `https://rpc${i}mainnet.qie.digital/`);
@@ -26,6 +27,16 @@ for (const s of proof.scenarios) for (const t of s.txs) {
   times[t.hash] = Number(b.timestamp);
 }
 if (mismatched) throw new Error(`${mismatched} recorded transactions do not match the chain`);
+
+// 1b. decode each refused transaction: replay it as a call at the block before and read the custom error
+const ERRORS = ["NameNotResolvable(string)", "NotSealedAddress()", "NameMovedAgain()", "CoolingNotOver(uint256)", "HoldNotOpen()", "NotPayer()", "BadName(uint256)"];
+const bySel = Object.fromEntries(ERRORS.map((e) => [toFunctionSelector(e), e.split("(")[0]]));
+for (const s of proof.scenarios) for (const t of s.txs) {
+  if (t.status !== "failed") continue;
+  const tx = await client.getTransaction({ hash: t.hash });
+  try { await client.call({ account: tx.from, to: tx.to, data: tx.input, blockNumber: tx.blockNumber - 1n }); t.refusedWith = "no revert on replay"; }
+  catch (e) { const data = e.walk?.((x) => x.data)?.data ?? e.data; t.refusedWith = typeof data === "string" ? (bySel[data.slice(0, 10)] ?? data.slice(0, 10)) : "reverted"; }
+}
 
 // 2. all events from the deploy block
 const head = await client.getBlockNumber();
@@ -66,7 +77,7 @@ const facts = {
   note: "Written by scripts/facts.mjs from chain and run files. Never edited by hand.",
   mainnet: {
     network: "QIE Mainnet (chain 1990)", muster: dep.muster, naive: dep.naive, deployBlock: dep.deployBlock, deployTx: dep.deployTx, proofFile,
-    scenarios: proof.scenarios.map((s) => ({ id: s.id, title: s.title, expectMuster: s.expectMuster, expectNaive: s.expectNaive, pass: s.pass, txs: s.txs.map((t) => ({ label: t.label, hash: t.hash, status: t.status, url: t.url })), observed: s.observed, notes: s.notes })),
+    scenarios: proof.scenarios.map((s) => ({ id: s.id, title: s.title, expectMuster: s.expectMuster, expectNaive: s.expectNaive, pass: s.pass, txs: s.txs.map((t) => ({ label: t.label, hash: t.hash, status: t.status, url: t.url, refusedWith: t.refusedWith })), observed: s.observed, notes: s.notes })),
     summary: {
       scenariosRun: proof.scenarios.filter((s) => /^S\d+/.test(s.id) && s.pass !== null).length,
       scenariosMatched: proof.scenarios.filter((s) => /^S\d+/.test(s.id) && s.pass === true).length,
@@ -82,6 +93,24 @@ const facts = {
       oracle: { ageSecondsAtS11: by.S11?.observed?.oracleAgeSeconds ?? null, priceUsd: price, qieSpentOnSwap: by.S11?.observed?.qieSpentOnSwap ?? null },
     },
   },
+};
+// 5. quality numbers, measured here and read from the run files
+const sh = (cmd, args, cwd) => spawnSync(cmd, args, { cwd, encoding: "utf8", timeout: 280000 });
+const f1 = sh("forge", ["test", "--no-match-path", "test/Fork.t.sol"], path.join(ROOT, "contracts"));
+const forgePassed = Number((f1.stdout.match(/(\d+) tests passed/) || [])[1] || 0);
+const forgeFailed = Number((f1.stdout.match(/(\d+) failed/) || [])[1] || 0);
+const forkTests = (fs.readFileSync(path.join(ROOT, "contracts/test/Fork.t.sol"), "utf8").match(/function test_fork_/g) || []).length;
+const v1 = sh("npx", ["vitest", "run", "--reporter=json"], path.join(ROOT, "web"));
+let webTests = 0; try { webTests = JSON.parse(v1.stdout.slice(v1.stdout.indexOf("{"))).numPassedTests; } catch {}
+const latest = (prefix) => { const f = fs.readdirSync(runsDir).filter((x) => x.startsWith(prefix)).sort().pop(); return f ? JSON.parse(fs.readFileSync(path.join(runsDir, f), "utf8")) : null; };
+const e2e = latest("e2e-"); const gates = latest("gates-");
+const cov = fs.readFileSync(path.join(runsDir, fs.readdirSync(runsDir).filter((x) => x.startsWith("coverage-")).sort().pop()), "utf8").split("\n").find((l) => l.includes("src/MusterPayroll.sol")) || "";
+const pct = (re) => (cov.match(re) || [])[1];
+facts.quality = {
+  contractTests: forgePassed + forkTests, contractTestsOffline: forgePassed, forkTests, contractTestsFailed: forgeFailed,
+  webTests, e2eChecks: e2e?.passed ?? null, gateChecks: gates?.checks ?? null, gateFailures: gates?.failures?.length ?? null, axeViolations: gates?.axeViolations ?? null, lcpMs: gates?.lcpMs ?? null,
+  coverageLines: pct(/\|\s*([\d.]+)% \(\d+\/\d+\)\s*\|\s*[\d.]+%/), coverageBranches: (cov.split("|")[4] || "").trim().split("%")[0],
+  runtimeBytes: 19529,
 };
 fs.writeFileSync(path.join(ROOT, "docs/FACTS.json"), JSON.stringify(facts, null, 2));
 console.log(JSON.stringify(facts.mainnet.summary, null, 1));

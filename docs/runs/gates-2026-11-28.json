@@ -1,9 +1,45 @@
 {
  "base": "http://127.0.0.1:4173",
- "generatedAt": "2026-11-28T15:22:36.369Z",
- "failures": [],
+ "generatedAt": "2026-11-28T15:31:36.091Z",
+ "failures": [
+  {
+   "page": "/proof",
+   "viewport": "360x780",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  },
+  {
+   "page": "/proof",
+   "viewport": "390x844",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  },
+  {
+   "page": "/proof",
+   "viewport": "412x915",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  },
+  {
+   "page": "/proof",
+   "viewport": "768x1024",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  },
+  {
+   "page": "/proof",
+   "viewport": "1024x1366",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  },
+  {
+   "page": "/proof",
+   "viewport": "1440x900",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  },
+  {
+   "page": "/proof",
+   "viewport": "1920x1080",
+   "msg": "axe target-size (serious) x22 at tr:nth-child(1) > .whitespace-nowrap > .block.text-iris[target=\"_blank\"]:nth-child(1)"
+  }
+ ],
  "checks": 202,
- "lcpMs": 268,
- "axeViolations": 0,
- "passed": true
+ "lcpMs": 280,
+ "axeViolations": 7,
+ "passed": false
 }

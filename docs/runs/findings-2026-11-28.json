@@ -1,0 +1,30 @@
+{
+ "generatedAt": "2026-11-28T15:33:18.281Z",
+ "scanned": 2051,
+ "scannedPaid": 851,
+ "scannedFree": 1200,
+ "note": "paid names: all minted names found in the registry logs. free names: the first 1,200 of the registry's mint log (a sample, not the whole set).",
+ "q1": {
+  "withEvmRecord": 1521,
+  "onlyCurrencyRecord": 520,
+  "noRecordAtAll": 10,
+  "storeDidNotAnswer": 5
+ },
+ "q2": {
+  "payoutDiffersFromOwner": 9,
+  "payoutEqualsOwner": 2032
+ },
+ "q3": {
+  "ownersWithReverseName": 347,
+  "reverseNameDoesNotMatchThisName": 339,
+  "reverseMatchesThisName": 8
+ },
+ "q4": {
+  "recordEventsSeen": 504,
+  "namesWithAnEvent": 378,
+  "namesMatchedToAKnownName": 377,
+  "namesWhosePayoutRecordChangedAtLeastOnce": 59,
+  "medianDaysBetweenChanges": 0.01,
+  "freeNamesNote": "the free store emits no record events, so free-name history cannot be recovered from the chain"
+ }
+}

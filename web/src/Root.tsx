@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Nav, NetworkBanner } from "./components/Nav";
 import { Footer } from "./components/ui";
 import { TxSheet } from "./components/TxSheet";
+import { Tour } from "./components/Tour";
 import Landing from "./pages/Landing";
 import Check from "./pages/Check";
 
@@ -41,6 +42,7 @@ export default function Root() {
       </AnimatePresence>
       <Footer />
       <TxSheet />
+      <Tour />
     </>
   );
 }

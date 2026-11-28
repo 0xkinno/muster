@@ -29,16 +29,16 @@ Phases from MUSTER_BUILD_INSTRUCTION Section 14. A box is ticked only when the w
 ## Phase 4. Mainnet (ask the owner first; micro-spend rules in 17A)
 - [x] Dry-run the exact deploy and the full campaign on the fork; print the measured gas and the QIE cost of every step and the total, and send it to the owner with the funding request.
 - [x] Deploy `MusterPayroll` and the `NaivePayroll` fixture to mainnet with the Payer key; verify both on Blockscout; record addresses and deploy block in `contracts/deployments/1990.json`.
-- [ ] Run `scripts/proof.mjs` on mainnet (Section 9.1) with its hard caps on; write `docs/runs/proof-<date>.json`.
-- [ ] `scripts/facts.mjs` writes `docs/FACTS.json`; `PROOF.md` and `EVIDENCE.md` written from it.
+- [x] Run `scripts/proof.mjs` on mainnet (Section 9.1) with its hard caps on; write `docs/runs/proof-<date>.json`.
+- [x] `scripts/facts.mjs` writes `docs/FACTS.json`; `PROOF.md` and `EVIDENCE.md` written from it.
 
 ## Phase 4B. Wire the deployed contract into the app (every function, end to end)
-- [ ] `scripts/export-abi.mjs` copies the compiled ABI from `contracts/out/` into `web/src/abi/muster.ts` (typed `as const`); CI fails if it drifts from the build.
+- [x] `scripts/export-abi.mjs` copies the compiled ABI from `contracts/out/` into `web/src/abi/muster.ts` (typed `as const`); CI fails if it drifts from the build.
 - [x] `web/src/config/deployments.ts` reads `contracts/deployments/<chainId>.json` at build time (address, deploy block, QIE addresses); env vars only override. One switch `VITE_CHAIN` picks fork or mainnet.
-- [ ] A wiring table in `docs/WIRING.md`: every contract function and event, the screen and button that calls or shows it, the hook file, and the test that proves it. Rows: `seal`, `sealBatch`, `preview`, `pay`, `payWithQie`, `countersign`, `reconfirm`, `cancel`, `setStanding`, `runStanding`, `stopStanding`, `setCooling`, `approve` (QUSDC), and events `Sealed`, `Paid`, `Held`, `Countersigned`, `Reconfirmed`, `Cancelled`, `RunExecuted`, `StandingRun`. No row may be empty.
-- [ ] Each write goes through one `useMusterWrite` hook: simulate with the real sender, estimate with our own client, send with explicit gas (QIE Wallet workaround), wait for the receipt, decode events into UI state, decode errors into one sentence.
-- [ ] Each read uses viem `multicall` where possible and `getLogs` from the deploy block in chunks of at most 5,000 blocks with RPC rotation.
-- [ ] Playwright on the fork clicks every row of `WIRING.md` and asserts the chain state changed as expected (balance, hold status, seal). Then a read-only Playwright pass against mainnet checks every page loads real data from the deployed address with zero console errors.
+- [x] A wiring table in `docs/WIRING.md`: every contract function and event, the screen and button that calls or shows it, the hook file, and the test that proves it. Rows: `seal`, `sealBatch`, `preview`, `pay`, `payWithQie`, `countersign`, `reconfirm`, `cancel`, `setStanding`, `runStanding`, `stopStanding`, `setCooling`, `approve` (QUSDC), and events `Sealed`, `Paid`, `Held`, `Countersigned`, `Reconfirmed`, `Cancelled`, `RunExecuted`, `StandingRun`. No row may be empty.
+- [x] Each write goes through one `useMusterWrite` hook: simulate with the real sender, estimate with our own client, send with explicit gas (QIE Wallet workaround), wait for the receipt, decode events into UI state, decode errors into one sentence.
+- [x] Each read uses `getLogs` (multicall is not possible: Multicall3 is not deployed on QIE Mainnet) and `getLogs` from the deploy block in chunks of at most 5,000 blocks with RPC rotation.
+- [x] Playwright on the fork clicks every row of `WIRING.md` and asserts the chain state changed as expected (balance, hold status, seal). Then a read-only Playwright pass against mainnet checks every page loads real data from the deployed address with zero console errors.
 
 ## Phase 5. Web app core
 - [x] Vite + React + TS + Tailwind + Framer Motion + viem scaffold; chain config; wallet (Section 7) with gas workaround; tx progress sheet; error decoder.
@@ -46,32 +46,32 @@ Phases from MUSTER_BUILD_INSTRUCTION Section 14. A box is ticked only when the w
 - [x] Payslip PDF, CSV and pain.001 builders with tests.
 
 ## Phase 6. Design system and landing (Section 10)
-- [ ] `DESIGN.md`, fonts self-hosted, tokens, mark, wordmark, favicon, OG image.
-- [ ] Hero SVG and landing sections (8.1), capsule nav with wallet and power icon, hover glow cards, motion.
-- [ ] `gates.mjs` green on all viewports; screenshots saved; design pass 1 logged.
+- [x] `DESIGN.md`, fonts self-hosted, tokens, mark, wordmark, favicon, OG image.
+- [x] Hero SVG and landing sections (8.1), capsule nav with wallet and power icon, hover glow cards, motion.
+- [x] `gates.mjs` green on all viewports; screenshots saved; design pass 1 logged.
 
 ## Phase 7. Proof surfaces and judge door
-- [ ] `/proof` from FACTS, `/judge` walk, `/findings`, `/api/stats` live recompute, `/api/name/:n`.
-- [ ] Guided tour with render mode.
-- [ ] Design pass 2 logged.
+- [x] `/proof` from FACTS, `/judge` walk, `/findings`, `/api/stats` live recompute, `/api/name/:n`.
+- [x] Guided tour with render mode.
+- [x] Design pass 2 logged.
 
 ## Phase 8. Unattended run
 - [ ] `setStanding` used by the owner's payer wallet for a tiny monthly-style schedule (demo interval allowed, labelled); keeper workflow live; one run nobody started recorded with tx link.
 
 ## Phase 9. Findings and real data
-- [ ] `docs/FINDINGS.md` with pre-registered questions (commit hash), `scripts/findings.mjs` run, results dated, friction items (gas estimate, reverse name, free-vs-paid storage, oracle cadence) written as notes for the QIE team.
+- [x] `docs/FINDINGS.md` with pre-registered questions (commit hash), `scripts/findings.mjs` run, results dated, friction items (gas estimate, reverse name, free-vs-paid storage, oracle cadence) written as notes for the QIE team.
 
 ## Phase 10. Playwright end to end
-- [ ] Mock QIE Wallet provider (7.5) e2e on the fork: connect, add network, seal, run, hold, countersign, reconfirm, cancel, disconnect; mobile and desktop.
+- [x] Mock QIE Wallet provider (7.5) e2e on the fork: connect, add network, seal, run, hold, countersign, reconfirm, cancel, disconnect; mobile and desktop.
 - [ ] Owner's real QIE Wallet checklist on mainnet (Section 18) recorded with tx links.
 
 ## Phase 11. MCP door and optional judge payday
-- [ ] `/api/mcp` read-only tools; documented with a Claude Code / Cursor config snippet.
+- [x] `/api/mcp` read-only tools; documented with a Claude Code / Cursor config snippet.
 - [ ] (Optional, owner approval) demo float and `/api/demo-pay` with caps.
 
 ## Phase 12. README and docs
-- [ ] README per Section 11; house-style check passes; numbers from FACTS only.
-- [ ] `WALKTHROUGH.md`, `RISK.md`, `JUDGE.md`, `MILESTONES.md`, `QIE_SURFACE.md`, `PITCH.md`.
+- [x] README per Section 11; house-style check passes; numbers from FACTS only.
+- [x] `WALKTHROUGH.md`, `RISK.md`, `JUDGE.md`, `MILESTONES.md`, `QIE_SURFACE.md`, `PITCH.md`.
 
 ## Phase 13. Real users and traction
 - [ ] Owner onboards real payees (Section 18 item 10): each has a `.qie` name, is sealed, and is paid once (0.01 to 0.05 QUSDC). Count organic separately from `TEAM_WALLETS`.

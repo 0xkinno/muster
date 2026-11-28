@@ -1,0 +1,67 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            contracts/package-lock.json
+      - run: npm ci
+      - run: npm --prefix contracts ci
+      - name: Format
+        run: forge fmt --check
+        working-directory: contracts
+      - name: Build and sizes
+        run: forge build --sizes
+        working-directory: contracts
+      - name: Tests (unit, fuzz, invariant)
+        run: forge test --no-match-path "test/Fork.t.sol"
+        working-directory: contracts
+      - name: No Cancun opcodes in the build
+        run: node scripts/check-opcodes.mjs
+      - name: ABI in sync with the build
+        run: node scripts/export-abi.mjs --check
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            contracts/package-lock.json
+            web/package-lock.json
+      - run: npm ci
+      - run: npm --prefix contracts ci
+      - run: npm --prefix web ci
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: web
+      - name: Unit tests
+        run: npm test
+        working-directory: web
+      - name: Build
+        run: npm run build
+        working-directory: web
+      - name: House style (no emoji, no dashes, no hype words)
+        run: node scripts/house-style.mjs
+      - name: README numbers match FACTS
+        run: node scripts/readme.mjs --check

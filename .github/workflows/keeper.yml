@@ -1,0 +1,21 @@
+name: Keeper
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Trigger due standing runs
+        env:
+          KEEPER_KEY: ${{ secrets.KEEPER_KEY }}
+          QIE_RPC: ${{ secrets.QIE_RPC }}
+        run: node scripts/keeper.mjs

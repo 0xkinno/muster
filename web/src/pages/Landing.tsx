@@ -38,7 +38,7 @@ export default function Landing() {
   return (
     <main id="main">
       {/* 1. hero */}
-      <section className="relative mx-auto max-w-6xl px-4 pt-14 pb-16 grid md:grid-cols-2 gap-10 items-center">
+      <section id="hero" className="relative mx-auto max-w-6xl px-4 pt-14 pb-16 grid md:grid-cols-2 gap-10 items-center">
         <div>
           <p className="caps text-brass">THE PAY ROLL <span className="mx-2 text-brass/60">/</span> No. 25</p>
           <h1 className="text-[44px] sm:text-[56px] md:text-[64px] leading-[1.02] mt-3">Every payday, a roll call.</h1>
@@ -53,7 +53,7 @@ export default function Landing() {
       </section>
 
       {/* 2. the story */}
-      <section className="bg-paper-deep/60 border-y border-brass/30">
+      <section id="story" className="bg-paper-deep/60 border-y border-brass/30">
         <div className="mx-auto max-w-5xl px-4 py-16">
           <Reveal><p className="caps">16:40 on the 25th</p><h2 className="text-4xl mt-2 max-w-2xl">Nine people to pay. One message that does not look wrong.</h2></Reveal>
           <div className="grid md:grid-cols-3 gap-5 mt-8">
@@ -69,7 +69,7 @@ export default function Landing() {
       </section>
 
       {/* 3. how a run musters */}
-      <section className="mx-auto max-w-5xl px-4 py-16">
+      <section id="how" className="mx-auto max-w-5xl px-4 py-16">
         <Reveal><p className="caps">How a run musters</p><h2 className="text-4xl mt-2">Seal once. Pay by name. Held if changed.</h2></Reveal>
         <ol className="grid md:grid-cols-3 gap-5 mt-8">
           {[
@@ -81,31 +81,31 @@ export default function Landing() {
       </section>
 
       {/* 4. the hold, for real */}
-      <section className="bg-paper-deep/60 border-y border-brass/30">
+      <section id="hold" className="bg-paper-deep/60 border-y border-brass/30">
         <div className="mx-auto max-w-5xl px-4 py-16">
           <Reveal><p className="caps">The hold, for real</p><h2 className="text-4xl mt-2">A held line on QIE Mainnet, and the tap that released it.</h2></Reveal>
           {held && released ? (
             <div className="grid md:grid-cols-2 gap-5 mt-8">
-              <Card><span className="chip chip-held">held</span><p className="mt-3">{held.observed.summary}</p>{held.txs.map((t) => (<p key={t.hash} className="text-sm mt-2"><a className="underline text-iris" href={t.url ?? txUrl(t.hash)} target="_blank" rel="noreferrer">{t.label}</a></p>))}<p className="caps mt-3">recorded live run</p></Card>
-              <Card><span className="chip chip-ok">released</span><p className="mt-3">{released.observed.summary}</p>{released.txs.map((t) => (<p key={t.hash} className="text-sm mt-2"><a className="underline text-iris" href={t.url ?? txUrl(t.hash)} target="_blank" rel="noreferrer">{t.label}</a></p>))}<p className="caps mt-3">recorded live run</p></Card>
+              <Card><span className="chip chip-held">held</span><p className="mt-3">{held.observed.summary}</p>{held.txs.map((t) => (<p key={t.hash} className="text-sm mt-2"><a className="txl underline text-iris" href={t.url ?? txUrl(t.hash)} target="_blank" rel="noreferrer">{t.label}</a></p>))}<p className="caps mt-3">recorded live run</p></Card>
+              <Card><span className="chip chip-ok">released</span><p className="mt-3">{released.observed.summary}</p>{released.txs.map((t) => (<p key={t.hash} className="text-sm mt-2"><a className="txl underline text-iris" href={t.url ?? txUrl(t.hash)} target="_blank" rel="noreferrer">{t.label}</a></p>))}<p className="caps mt-3">recorded live run</p></Card>
             </div>
           ) : (<Card className="mt-8"><p className="text-slate">The recorded mainnet run appears here once the campaign has been executed. Until then, see <Link className="underline" to="/proof">the proof page</Link>.</p></Card>)}
         </div>
       </section>
 
       {/* 5. check any name */}
-      <section className="mx-auto max-w-4xl px-4 py-16">
+      <section id="check" className="mx-auto max-w-4xl px-4 py-16">
         <Reveal><p className="caps">Check any name</p><h2 className="text-4xl mt-2">Type yours. See what Muster would seal.</h2><p className="text-slate mt-2">Live from QIE Mainnet. No wallet needed.</p></Reveal>
         <div className="mt-6"><NameChecker /></div>
       </section>
 
       {/* 6. proof */}
-      <section className="bg-paper-deep/60 border-y border-brass/30">
+      <section id="proof" className="bg-paper-deep/60 border-y border-brass/30">
         <div className="mx-auto max-w-5xl px-4 py-16">
           <Reveal><p className="caps">Proof on mainnet</p><h2 className="text-4xl mt-2">Every scenario, against a naive contract.</h2></Reveal>
           {FACTS.mainnet ? (
             <div className="mt-6 overflow-x-auto"><table className="t"><thead><tr><th>Scenario</th><th>Muster</th><th>Naive contract</th><th>Txs</th></tr></thead><tbody>
-              {FACTS.mainnet.scenarios.filter((s) => s.id.startsWith("S")).map((s) => (<tr key={s.id}><td><span className="mono text-xs text-slate">{s.id}</span><br />{s.title}</td><td>{s.expectMuster}</td><td>{s.expectNaive}</td><td className="whitespace-nowrap">{s.txs.slice(0, 3).map((t, i) => (<a key={t.hash} className="underline text-iris mr-2" href={t.url ?? txUrl(t.hash)} target="_blank" rel="noreferrer">tx {i + 1}</a>))}</td></tr>))}
+              {FACTS.mainnet.scenarios.filter((s) => s.id.startsWith("S")).map((s) => (<tr key={s.id}><td><span className="mono text-xs text-slate">{s.id}</span><br />{s.title}</td><td>{s.expectMuster}</td><td>{s.expectNaive}</td><td className="whitespace-nowrap">{s.txs.slice(0, 3).map((t, i) => (<a key={t.hash} className="txl underline text-iris" href={t.url ?? txUrl(t.hash)} target="_blank" rel="noreferrer">tx {i + 1}</a>))}</td></tr>))}
             </tbody></table></div>
           ) : (<Card className="mt-6"><p className="text-slate">The scenario table is generated from recorded mainnet transactions. It appears here after the campaign. See <Link className="underline" to="/proof">/proof</Link>.</p></Card>)}
           <Link to="/proof" className="btn btn-secondary mt-6">Open the proof page</Link>
@@ -113,12 +113,12 @@ export default function Landing() {
       </section>
 
       {/* 7. payees */}
-      <section className="mx-auto max-w-4xl px-4 py-16">
+      <section id="payees" className="mx-auto max-w-4xl px-4 py-16">
         <Reveal><p className="caps">For payees</p><h2 className="text-4xl mt-2">Changed wallets? Move your pay in one tap from your old one.</h2><p className="text-slate mt-3 max-w-2xl">Repoint your name in QIE Wallet. The next pay to it is held, and you countersign from the wallet you used before. Your signature is the proof that it is really you.</p><Link to="/me" className="btn btn-primary mt-5">Open the payee view</Link></Reveal>
       </section>
 
       {/* 8. built on QIE */}
-      <section className="bg-paper-deep/60 border-t border-brass/30">
+      <section id="qie" className="bg-paper-deep/60 border-t border-brass/30">
         <div className="mx-auto max-w-5xl px-4 py-16">
           <Reveal><p className="caps">Built on QIE</p><h2 className="text-4xl mt-2">Seven QIE components, each doing a job.</h2></Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">

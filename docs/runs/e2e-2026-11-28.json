@@ -1,6 +1,6 @@
 {
  "ok": true,
- "passed": 43,
+ "passed": 44,
  "results": [
   {
    "name": "payer page asks for a wallet first",
@@ -80,7 +80,7 @@
   {
    "name": "QIE funded run shows the quote, the oracle bound and the price age",
    "ok": true,
-   "detail": "Swap quote 0.1784 QIE. Oracle bound 0.1821 QIE. Price age 4.1 hours."
+   "detail": "Swap quote 0.1784 QIE. Oracle bound 0.1821 QIE. Price age 4.8 hours."
   },
   {
    "name": "QIE funded run paid all three from a real QIEDEX swap",
@@ -194,6 +194,11 @@
   },
   {
    "name": "a missing wallet shows the install state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "guided tour starts, moves with Space and arrows, and Esc leaves it",
    "ok": true,
    "detail": ""
   },

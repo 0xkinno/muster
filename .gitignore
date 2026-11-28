@@ -17,3 +17,4 @@ test-results/
 contracts/deployments/31990.json
 web/dist/
 web/.vercel/
+docs/runs/last-failure-*

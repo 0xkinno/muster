@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T15:13:35.731Z",
+  "generatedAt": "2026-11-28T16:15:50.040Z",
   "note": "Written by scripts/facts.mjs from chain and run files. Never edited by hand.",
   "mainnet": {
     "network": "QIE Mainnet (chain 1990)",
@@ -130,7 +130,8 @@
             "label": "countersign by Payee B",
             "hash": "0x56d883b3334fe2d58033976863029d5f4de04c9e6efedd039fb7f540969af7e2",
             "status": "failed",
-            "url": "https://mainnet.qie.digital/tx/0x56d883b3334fe2d58033976863029d5f4de04c9e6efedd039fb7f540969af7e2"
+            "url": "https://mainnet.qie.digital/tx/0x56d883b3334fe2d58033976863029d5f4de04c9e6efedd039fb7f540969af7e2",
+            "refusedWith": "NotSealedAddress"
           }
         ],
         "observed": {
@@ -226,7 +227,8 @@
             "label": "countersign by sealed wallet (Payee B)",
             "hash": "0x7055d179992399fa57ae3550be4ec2d745bd6ae30f068c0fa6e535742527685a",
             "status": "failed",
-            "url": "https://mainnet.qie.digital/tx/0x7055d179992399fa57ae3550be4ec2d745bd6ae30f068c0fa6e535742527685a"
+            "url": "https://mainnet.qie.digital/tx/0x7055d179992399fa57ae3550be4ec2d745bd6ae30f068c0fa6e535742527685a",
+            "refusedWith": "NameMovedAgain"
           }
         ],
         "observed": {
@@ -272,7 +274,8 @@
             "label": "reconfirm inside cooling",
             "hash": "0xe6d862032436f009eba5778dc7a3ad1148466d454d63130ded2cbe710b127530",
             "status": "failed",
-            "url": "https://mainnet.qie.digital/tx/0xe6d862032436f009eba5778dc7a3ad1148466d454d63130ded2cbe710b127530"
+            "url": "https://mainnet.qie.digital/tx/0xe6d862032436f009eba5778dc7a3ad1148466d454d63130ded2cbe710b127530",
+            "refusedWith": "CoolingNotOver"
           }
         ],
         "observed": {
@@ -378,7 +381,8 @@
             "label": "seal an unknown name",
             "hash": "0x219f6cb5a970f197f037c661c8199e7095537f779bf5a406d52a2bba9750f921",
             "status": "failed",
-            "url": "https://mainnet.qie.digital/tx/0x219f6cb5a970f197f037c661c8199e7095537f779bf5a406d52a2bba9750f921"
+            "url": "https://mainnet.qie.digital/tx/0x219f6cb5a970f197f037c661c8199e7095537f779bf5a406d52a2bba9750f921",
+            "refusedWith": "NameNotResolvable"
           }
         ],
         "observed": {
@@ -556,5 +560,20 @@
         "qieSpentOnSwap": "59453464007009989"
       }
     }
+  },
+  "quality": {
+    "contractTests": 176,
+    "contractTestsOffline": 162,
+    "forkTests": 14,
+    "contractTestsFailed": 0,
+    "webTests": 23,
+    "e2eChecks": 43,
+    "gateChecks": 202,
+    "gateFailures": 7,
+    "axeViolations": 7,
+    "lcpMs": 280,
+    "coverageLines": "99.23",
+    "coverageBranches": "98.08",
+    "runtimeBytes": 19529
   }
 }

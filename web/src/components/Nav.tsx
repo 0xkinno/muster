@@ -97,6 +97,7 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <Link to="/?tour=1" className="hidden lg:inline-flex btn btn-secondary !min-h-[40px] !px-3 !rounded-lg text-[14px]">Guided tour</Link>
           <WalletTab />
           <button className="md:hidden w-10 h-10 grid place-items-center rounded-lg border border-lilac-300 bg-white/70" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
             <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -110,7 +111,7 @@ export function Nav() {
             <motion.div role="dialog" aria-label="Menu" className="fixed bottom-0 inset-x-0 md:hidden rounded-t-2xl bg-paper border-t border-lilac-300 p-5 pb-8" initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", stiffness: 380, damping: 36 }}>
               <div className="w-10 h-1 rounded bg-lilac-300 mx-auto mb-4" />
               <ul className="grid gap-1">{links.map((l) => (<li key={l.to}><Link className="block px-3 py-3 rounded-lg font-medium hover:bg-lilac-100" to={l.to}>{l.label}</Link></li>))}
-                <li><Link className="block px-3 py-3 rounded-lg font-medium hover:bg-lilac-100" to="/judge">For judges</Link></li></ul>
+                <li><Link className="block px-3 py-3 rounded-lg font-medium hover:bg-lilac-100" to="/judge">For judges</Link></li><li><Link className="block px-3 py-3 rounded-lg font-medium hover:bg-lilac-100" to="/?tour=1">Guided tour</Link></li></ul>
             </motion.div>
           </>
         )}

@@ -70,7 +70,7 @@ async function sheetDone(page, expectText) {
   const dlg = page.getByRole("dialog").last();
   try { await dlg.getByText(expectText).waitFor({ timeout: 60000 }); } catch (e) {
     const txt = await dlg.innerText().catch(() => "(no dialog)");
-    await page.screenshot({ path: path.join(ROOT, "docs/runs/e2e-failure.png") });
+    await page.screenshot({ path: path.join(ROOT, "docs/runs/last-failure-e2e.png") });
     throw new Error(`waiting for "${expectText}" but the sheet said: ${txt.replace(/\n+/g, " | ")}`);
   }
   await dlg.getByRole("button", { name: "Close" }).click();
@@ -268,6 +268,18 @@ try {
   await page3.getByText("QIE Wallet not found").waitFor();
   check("a missing wallet shows the install state", true);
 
+  // guided tour: start, move with the keyboard, leave
+  const tp = await newPage({ width: 1440, height: 900 });
+  await tp.goto(URL_ + "/?tour=1", { waitUntil: "networkidle" });
+  await tp.getByRole("dialog", { name: "Guided tour" }).getByText("Chapter 1 of 8").waitFor();
+  await tp.keyboard.press("Space"); await tp.keyboard.press("Space"); await tp.keyboard.press("Space");
+  await tp.getByText("Chapter 4 of 8").waitFor();
+  await tp.keyboard.press("ArrowLeft");
+  await tp.getByText("Chapter 3 of 8").waitFor();
+  await tp.keyboard.press("Escape");
+  await tp.getByRole("dialog", { name: "Guided tour" }).waitFor({ state: "detached" });
+  check("guided tour starts, moves with Space and arrows, and Esc leaves it", !tp.url().includes("tour=1"));
+
   // ============================================================ mobile
   const mob = await newPage({ width: 390, height: 844 });
   await mob.goto(URL_ + "/", { waitUntil: "networkidle" });
@@ -290,8 +302,8 @@ try {
   check("no console errors in any page", consoleErrors.length === 0, consoleErrors.slice(0, 3).join(" | "));
 } catch (e) {
   console.error("\nE2E STOPPED:", e.message);
-  if (lastPage) { await lastPage.screenshot({ path: path.join(ROOT, "docs/runs/e2e-failure.png") }).catch(() => {}); console.error("CONSOLE ERRORS:", consoleErrors.slice(0, 5).join(" || ")); console.error("PAGE TEXT:", (await lastPage.evaluate(() => document.body.innerText).catch(() => "")).replace(/\n+/g, " | ").slice(0, 1500)); }
-  fs.writeFileSync(path.join(ROOT, "docs/runs/e2e-result.json"), JSON.stringify({ ok: false, error: e.message, results, consoleErrors }, null, 1));
+  if (lastPage) { await lastPage.screenshot({ path: path.join(ROOT, "docs/runs/last-failure-e2e.png") }).catch(() => {}); console.error("CONSOLE ERRORS:", consoleErrors.slice(0, 5).join(" || ")); console.error("PAGE TEXT:", (await lastPage.evaluate(() => document.body.innerText).catch(() => "")).replace(/\n+/g, " | ").slice(0, 1500)); }
+  fs.writeFileSync(path.join(ROOT, "docs/runs/last-failure-e2e.json"), JSON.stringify({ ok: false, error: e.message, results, consoleErrors }, null, 1));
   await browser.close();
   process.exit(1);
 }

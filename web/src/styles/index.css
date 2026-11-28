@@ -76,3 +76,5 @@ table.t td { padding: 12px; border-bottom: 1px solid rgba(23,20,31,.07); vertica
 
 main { overflow-wrap: anywhere; }
 main table, main pre { overflow-wrap: normal; }
+/* WCAG 2.2 target size: inline links in tables are at least 24px tall */
+.txl { display: inline-block; min-height: 24px; padding: 3px 6px; margin: 1px 2px; line-height: 18px; }
