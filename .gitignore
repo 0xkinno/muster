@@ -1,0 +1,16 @@
+node_modules/
+out/
+cache/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+broadcast/
+reference/
+*.log
+.DS_Store
+coverage/
+lcov.info
+playwright-report/
+test-results/
