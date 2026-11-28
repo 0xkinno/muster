@@ -1,0 +1,36 @@
+{
+  "chainId": 31990,
+  "network": "QIE Mainnet fork (local)",
+  "muster": "0xe4443b2ff8baff404d1bfd88df1ee3f0648578e9",
+  "naive": "0x3e510167f6b16cc114a6ece84e921b339fa4fefd",
+  "owner": "0x17143B7Ae050E4Ce5cf29bAF1ECE770B6C5Cc90C",
+  "deployBlock": 12217883,
+  "deployTx": "0xb1f60d791f2c1264c71ada02e3a27a6093d207bbe4350c66111a79284a3a6524",
+  "naiveTx": "0xa7109ad4e47976d38286700ea66fc5ff5ca1fe204dc7071a5929dca19d700253",
+  "deployGas": {
+    "muster": "4360492",
+    "naive": "1203814"
+  },
+  "deployCostWei": {
+    "muster": "8175922500000000",
+    "naive": "2125751446393632"
+  },
+  "qie": {
+    "QUSDC": "0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5",
+    "WQIE": "0x0087904D95BEe9E5F24dc8852804b547981A9139",
+    "ROUTER": "0x08cd2e72e156D8563B4351eb4065C262A9f553Ef",
+    "ORACLE": "0x3Bc617cF3A4Bb77003e4c556B87b13D556903D17",
+    "REG_PAID": "0x26cCB3fABd6db18834987134d715Ba2346CE7223",
+    "REG_FREE": "0x1D69d75AD7b77b91C3760F84faC52E651710f62e",
+    "STORE_PAID": "0xCFBcBCA93c607590b211c81C7DBcdbd7eD6CC6ED",
+    "STORE_FREE": "0x8777d01d509D0eA71FB38F88F79867da558d5018",
+    "REVERSE": "0x76ec8ed377cC0d36D1B48027ac7892Ec6799171E",
+    "ADMIN": "0x9a689036A798cF1a96e65c1911cE7B444C4e06a4",
+    "MINTER": "0xdD4B6dc6100FdBf2AFd76b25e22e2456a3691E2F"
+  },
+  "params": {
+    "maxOracleAgeSeconds": 43200,
+    "oracleSlackBps": 300,
+    "maxLines": 50
+  }
+}
