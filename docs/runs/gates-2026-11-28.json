@@ -1,0 +1,9 @@
+{
+ "base": "http://127.0.0.1:4173",
+ "generatedAt": "2026-11-28T15:22:36.369Z",
+ "failures": [],
+ "checks": 202,
+ "lcpMs": 268,
+ "axeViolations": 0,
+ "passed": true
+}

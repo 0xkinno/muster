@@ -38,6 +38,7 @@ export default function App() {
   const [receipt, setReceipt] = useState<{ ref: string; date: string; tx: string; lines: ReceiptLine[] } | null>(null);
   const [typed, setTyped] = useState<Record<number, string>>({});
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+  const [cooling, setCoolingS] = useState<number | null>(null);
 
   const parsed = useMemo(() => parseCsv(csv), [csv]);
   const lines = parsed.lines;
@@ -49,6 +50,7 @@ export default function App() {
     if (!w.account) return;
     try {
       setBalance(await qusdcBalance(w.account));
+      setCoolingS(Number(await publicClient.readContract({ address: MUSTER, abi: musterAbi, functionName: "cooling", args: [w.account] })));
       const names = lines.map((l) => l.name);
       if (names.length) {
         const pr = await previewRun(w.account, names.slice(0, 50));
@@ -88,6 +90,11 @@ export default function App() {
 
   async function seal() {
     await tx.run("Seal payees", [{ label: `Seal ${unsealed.length} name${unsealed.length === 1 ? "" : "s"}`, address: MUSTER, abi: musterAbi, functionName: "sealBatch", args: [unsealed.map((l) => l.name)] }], () => "Sealed. Muster read each name from QIE ID and stored what it found.");
+    refresh();
+  }
+
+  async function setCooling(secs: number) {
+    await tx.run("Set the cooling period", [{ label: `Hold changed pay for ${secs >= 86400 ? secs / 86400 + " day" + (secs > 86400 ? "s" : "") : secs / 60 + " minutes"} before you can reconfirm`, address: MUSTER, abi: musterAbi, functionName: "setCooling", args: [BigInt(secs)] }], () => "Saved. It applies to holds opened from now on.");
     refresh();
   }
 
@@ -216,17 +223,27 @@ export default function App() {
                 </li>); })}</ul>
             )}
           </Card>
-          <Standing />
+          <Card>
+            <h2 className="text-2xl">Cooling period</h2>
+            <p className="text-slate text-sm mt-1">How long a held pay waits before you may reconfirm it yourself. The payee can release it at any time from their old wallet.</p>
+            <label className="text-sm block mt-3" htmlFor="cool">Reconfirm allowed after</label>
+            <select id="cool" className="field mt-1" value={cooling ?? 86400} onChange={(e) => setCooling(Number(e.target.value))}>
+              <option value={600}>10 minutes (demo cooling)</option><option value={3600}>1 hour</option><option value={86400}>24 hours (default)</option><option value={604800}>7 days</option>
+            </select>
+            {cooling === 600 && <p className="text-xs text-slate mt-2">A 10 minute cooling is a labelled demo setting.</p>}
+          </Card>
+          <Standing csvText={csv} />
         </div>
       </div>
     </Page>
   );
 }
 
-function Standing() {
+function Standing({ csvText }: { csvText: string }) {
   const w = useWallet(); const tx = useTx();
   const [rows, setRows] = useState<{ id: string; every: number; left: number; nextAt: number; active: boolean; lines: number }[]>([]);
-  const [every, setEvery] = useState(600); const [runs, setRuns] = useState(2); const [csvText] = useState(() => { try { return localStorage.getItem(STORE) ?? ""; } catch { return ""; } });
+  const [chainNow, setChainNow] = useState(Math.floor(Date.now() / 1000));
+  const [every, setEvery] = useState(600); const [runs, setRuns] = useState(2);
   const load = useCallback(async () => {
     if (!w.account) return;
     const logs = (await loadEvents()) as any[];
@@ -237,12 +254,16 @@ function Standing() {
       out.push({ id: l.args.id as string, every: Number(s[2]), left: Number(s[3]), nextAt: Number(s[1]), active: s[5] as boolean, lines: s[6].length });
     }
     setRows(out.reverse());
+    setChainNow(Number((await publicClient.getBlock({ blockTag: "latest" })).timestamp));
   }, [w.account]);
   useEffect(() => { load(); }, [load]);
   async function create() {
     const { lines } = parseCsv(csvText); if (!lines.length) return;
     const id = stringToHex(`s-${Date.now()}`, { size: 32 });
-    await tx.run("Schedule a standing payroll", [{ label: `Sign a schedule of ${lines.length} line${lines.length === 1 ? "" : "s"}, ${runs} run${runs === 1 ? "" : "s"}`, address: MUSTER, abi: musterAbi, functionName: "setStanding", args: [id, lines.map((l) => l.name), lines.map((l) => l.amount), BigInt(Math.floor(Date.now() / 1000) + 300), BigInt(every), runs] }], () => "Scheduled. Anyone can trigger a run when it is due, and nobody can change who is paid.");
+    const need = lines.reduce((a, l) => a + l.amount, 0n) * BigInt(runs);
+    const steps: any[] = [];
+    if (w.account && (await qusdcAllowance(w.account)) < need) steps.push({ label: `Approve ${fmtUnits(need, 2)} QUSDC for ${runs} run${runs === 1 ? "" : "s"}`, address: DEPLOYMENT.qie.QUSDC, abi: erc20Abi, functionName: "approve", args: [MUSTER, need] });
+    await tx.run("Schedule a standing payroll", [...steps, { label: `Sign a schedule of ${lines.length} line${lines.length === 1 ? "" : "s"}, ${runs} run${runs === 1 ? "" : "s"}`, address: MUSTER, abi: musterAbi, functionName: "setStanding", args: [id, lines.map((l) => l.name), lines.map((l) => l.amount), BigInt(Math.floor(Date.now() / 1000) + 300), BigInt(every), runs] }], () => "Scheduled. Anyone can trigger a run when it is due, and nobody can change who is paid.");
     load();
   }
   return (
@@ -255,7 +276,7 @@ function Standing() {
       </div>
       <button className="btn btn-secondary mt-3" onClick={create} disabled={!w.account}>Schedule the payees above</button>
       {every === 600 && <p className="text-xs text-slate mt-2">A 10 minute interval is a labelled demo interval.</p>}
-      <ul className="mt-4 grid gap-2">{rows.map((r) => (<li key={r.id} className="p-3 rounded-xl bg-white/70 border border-lilac-200 text-sm"><div className="flex justify-between"><span>{r.lines} line{r.lines === 1 ? "" : "s"}, every {r.every >= 86400 ? `${r.every / 86400} d` : `${r.every / 60} min`}</span><span className={`chip ${r.active ? "chip-ok" : "chip-info"}`}>{r.active ? "active" : "ended"}</span></div>{r.active && <p className="text-slate mt-1">Next run {new Date(r.nextAt * 1000).toLocaleString()}, {r.left} left.</p>}{r.active && <button className="btn btn-danger !min-h-[36px] mt-2" onClick={async () => { await tx.run("Stop a schedule", [{ label: "Stop this schedule", address: MUSTER, abi: musterAbi, functionName: "stopStanding", args: [r.id] }], () => "Stopped."); load(); }}>Stop</button>}</li>))}</ul>
+      <ul className="mt-4 grid gap-2">{rows.map((r) => (<li key={r.id} className="p-3 rounded-xl bg-white/70 border border-lilac-200 text-sm"><div className="flex justify-between"><span>{r.lines} line{r.lines === 1 ? "" : "s"}, every {r.every >= 86400 ? `${r.every / 86400} d` : `${r.every / 60} min`}</span><span className={`chip ${r.active ? "chip-ok" : "chip-info"}`}>{r.active ? "active" : "ended"}</span></div>{r.active && <p className="text-slate mt-1">Next run {new Date(r.nextAt * 1000).toLocaleString()}, {r.left} left.</p>}{r.active && r.nextAt <= chainNow && <button className="btn btn-primary !min-h-[36px] mt-2 mr-2" onClick={async () => { await tx.run("Trigger a due run", [{ label: "Run this schedule now. Anyone can trigger a due run; nobody can change who is paid.", address: MUSTER, abi: musterAbi, functionName: "runStanding", args: [r.id] }], (rs) => { const ev = musterEvents(rs); return `${ev.filter((e) => e.eventName === "Paid").length} paid, ${ev.filter((e) => e.eventName === "Held").length} held.`; }); load(); }}>Run due slot now</button>}{r.active && <button className="btn btn-danger !min-h-[36px] mt-2" onClick={async () => { await tx.run("Stop a schedule", [{ label: "Stop this schedule", address: MUSTER, abi: musterAbi, functionName: "stopStanding", args: [r.id] }], () => "Stopped."); load(); }}>Stop</button>}</li>))}</ul>
     </Card>
   );
 }

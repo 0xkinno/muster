@@ -18,7 +18,7 @@ export default function Judge() {
       <h2 className="text-3xl mt-10">Three minutes, with a wallet</h2>
       <p className="text-slate mt-2 max-w-2xl">Connect QIE Wallet on the <Link className="underline text-iris" to="/app">payer page</Link>, load the sample payees, seal them, run a payroll, then repoint one name in QIE Wallet and run again. The changed line is held. Open <Link className="underline text-iris" to="/me">For payees</Link> with the old wallet and tap Move my pay.</p>
       <h2 className="text-3xl mt-10">Ten minutes, clean clone</h2>
-      <pre className="mono text-[13px] bg-white/70 border border-lilac-200 rounded-xl p-4 mt-3 overflow-x-auto">{`git clone https://github.com/0xkinno/muster && cd muster
+      <pre tabIndex={0} className="mono text-[13px] bg-white/70 border border-lilac-200 rounded-xl p-4 mt-3 overflow-x-auto">{`git clone https://github.com/0xkinno/muster && cd muster
 make install
 make proof-local`}</pre>
       <p className="text-slate mt-2">That reproduces scenarios S1 to S15 on a local fork of QIE Mainnet with no keys and no money.</p>

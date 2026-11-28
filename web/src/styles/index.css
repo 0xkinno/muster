@@ -73,3 +73,6 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.t th { text-align: left; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); font-weight: 500; padding: 8px 12px; border-bottom: 1px solid rgba(169,128,47,.45); }
 table.t td { padding: 12px; border-bottom: 1px solid rgba(23,20,31,.07); vertical-align: top; }
 .hl { background: rgba(184,56,42,.14); border-radius: 4px; padding: 0 2px; }
+
+main { overflow-wrap: anywhere; }
+main table, main pre { overflow-wrap: normal; }

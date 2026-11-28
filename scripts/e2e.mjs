@@ -66,6 +66,7 @@ async function connect(page, who) {
   if (await sw.isVisible().catch(() => false)) { await sw.click(); await sw.waitFor({ state: "detached", timeout: 15000 }); }
 }
 async function sheetDone(page, expectText) {
+  if (typeof expectText === "string") expectText = expectText; 
   const dlg = page.getByRole("dialog").last();
   try { await dlg.getByText(expectText).waitFor({ timeout: 60000 }); } catch (e) {
     const txt = await dlg.innerText().catch(() => "(no dialog)");
@@ -94,6 +95,12 @@ try {
   const added = await page.evaluate(() => window.__mock.state.addedChain);
   check("add network payload was sent after the switch was refused", !!added && added.chainName.startsWith("QIE Mainnet") && added.rpcUrls.length >= 1 && added.nativeCurrency.symbol === "QIE");
   check("page shows the payer app after connecting", await page.getByRole("heading", { name: "Payees" }).isVisible());
+
+  // cooling period: choose the 10 minute demo cooling from the UI and check it on chain
+  await page.getByLabel("Reconfirm allowed after").selectOption("600");
+  await sheetDone(page, "Saved. It applies to holds opened from now on.");
+  const coolAbi = (await import("./lib/chain.mjs")).artifact("MusterPayroll.sol").abi;
+  check("cooling set from the UI is stored on chain", (await pub.readContract({ address: D.muster, abi: coolAbi, functionName: "cooling", args: [ADDR.P] })) === 600n);
 
   // payees
   await page.getByRole("button", { name: "Load sample payees" }).click();
@@ -138,6 +145,22 @@ try {
   check("QIE funded run paid all three from a real QIEDEX swap", (await bal(ADDR.A)) - qb.A === U && (await bal(ADDR.B)) - qb.B === U && (await bal(ADDR.K)) - qb.K === U);
   await page.screenshot({ path: path.join(shots, "qie-funded-run.png") });
   await page.getByLabel(/QUSDC in your wallet/).check({ force: true });
+
+  // standing payroll: schedule from the UI, let it come due, trigger the run from the UI, then stop it
+  await page.getByRole("button", { name: "Schedule the payees above" }).click();
+  await sheetDone(page, "Scheduled.");
+  await page.getByText(/every 10 min/).waitFor({ timeout: 30000 });
+  check("standing payroll is scheduled and listed (approval and schedule in one sheet)", true);
+  const sb = { B: await bal(ADDR.B) };
+  await mine(400);
+  await page.reload({ waitUntil: "networkidle" });
+  await connect(page, "P");
+  await page.getByRole("button", { name: "Run due slot now" }).click();
+  await sheetDone(page, /\d paid, \d held\./);
+  check("a due standing run was triggered from the UI and paid", (await bal(ADDR.B)) - sb.B === U);
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await sheetDone(page, "Stopped.");
+  check("standing payroll stops", true);
 
   // chain change 1: payee A repoints to B's wallet (S2). run again.
   await repoint("A", ADDR.B);
@@ -220,15 +243,6 @@ try {
   await page.getByText(/The oracle rule would refuse this swap/).waitFor({ timeout: 30000 });
   check("a stale oracle locks the QIE funded run and says why", await page.getByRole("button", { name: "Sign and run payroll" }).isDisabled());
   await page.getByLabel(/QUSDC in your wallet/).check({ force: true });
-
-  // standing payroll
-  await page.getByRole("button", { name: "Schedule the payees above" }).click();
-  await sheetDone(page, "Scheduled.");
-  await page.getByText(/every 10 min/).waitFor({ timeout: 30000 });
-  check("standing payroll is scheduled and listed", true);
-  await page.getByRole("button", { name: "Stop", exact: true }).click();
-  await sheetDone(page, "Stopped.");
-  check("standing payroll stops", true);
 
   // check page, no wallet
   const page2 = await newPage({ width: 1440, height: 900 });

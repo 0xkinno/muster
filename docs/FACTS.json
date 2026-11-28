@@ -1,5 +1,560 @@
 {
-  "generatedAt": null,
+  "generatedAt": "2026-11-28T15:13:35.731Z",
   "note": "Written by scripts/facts.mjs from chain and run files. Never edited by hand.",
-  "mainnet": null
+  "mainnet": {
+    "network": "QIE Mainnet (chain 1990)",
+    "muster": "0xb59f49ed22d04336ed512f4225667a77d06813b6",
+    "naive": "0xd5e392614d1bfc08e7f0f44e2ae117332dcc3b01",
+    "deployBlock": 12234362,
+    "deployTx": "0x4a471b91699ae7db254c91922bf1b52e50bc1e2a73b29bfb63c40d68c7ebfbf2",
+    "proofFile": "proof-mainnet-2026-11-28.json",
+    "scenarios": [
+      {
+        "id": "setup",
+        "title": "approvals and demo cooling",
+        "expectMuster": "n/a",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "approve naive",
+            "hash": "0xcb33dbb2749c41cacbd14c7c646eadf0601847f4ece11bb7a988c9918bc0204a",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0xcb33dbb2749c41cacbd14c7c646eadf0601847f4ece11bb7a988c9918bc0204a"
+          },
+          {
+            "label": "demo cooling 10 min",
+            "hash": "0x7802809cc7207181d6dcdd55057a7a72782af10871ce0773449f64b46f6ca655",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x7802809cc7207181d6dcdd55057a7a72782af10871ce0773449f64b46f6ca655"
+          }
+        ],
+        "observed": {
+          "summary": "ready"
+        },
+        "notes": []
+      },
+      {
+        "id": "S1",
+        "title": "Seal 3 names, run payroll",
+        "expectMuster": "3 paid",
+        "expectNaive": "3 paid",
+        "pass": true,
+        "txs": [
+          {
+            "label": "sealBatch",
+            "hash": "0x4158072761d9e0e620d85c1c96c6d961039024ea51378a4b1b98356c3a158e83",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x4158072761d9e0e620d85c1c96c6d961039024ea51378a4b1b98356c3a158e83"
+          },
+          {
+            "label": "muster run",
+            "hash": "0xe763ed8dceee2b9a1e512a1bd4f61d9f5350721e047a337f6ee005c576007c84",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0xe763ed8dceee2b9a1e512a1bd4f61d9f5350721e047a337f6ee005c576007c84"
+          },
+          {
+            "label": "naive run",
+            "hash": "0x771c31335bb2863a85f8947a517783fe2132c337b665e941ecdb1df0b3bafb8d",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x771c31335bb2863a85f8947a517783fe2132c337b665e941ecdb1df0b3bafb8d"
+          }
+        ],
+        "observed": {
+          "muster": {
+            "paid": 3,
+            "held": 0
+          },
+          "naive": {
+            "paid": 3
+          },
+          "summary": "Muster paid 3, held 0. Naive paid 3."
+        },
+        "notes": []
+      },
+      {
+        "id": "S2",
+        "title": "Payee A repoints the evm record to Payee B's wallet, run again",
+        "expectMuster": "A held, RECORD_CHANGED",
+        "expectNaive": "paid to the new address",
+        "pass": true,
+        "txs": [
+          {
+            "label": "repoint A to B-wallet",
+            "hash": "0x1c07a3df5f30e5925aa3813ea4ebf68fdddd2c167de4ef014f9617a7c301dc16",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x1c07a3df5f30e5925aa3813ea4ebf68fdddd2c167de4ef014f9617a7c301dc16"
+          },
+          {
+            "label": "muster run",
+            "hash": "0x45b54a7ffdba7da5a34a6fd4d6b7bd3f0482b42cffc51972d7a3ddfe6a611709",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x45b54a7ffdba7da5a34a6fd4d6b7bd3f0482b42cffc51972d7a3ddfe6a611709"
+          },
+          {
+            "label": "naive run",
+            "hash": "0xa802b17c8865df8b99d2d8d7b16565e3210f6f9f5130792e609daa9888a8614a",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0xa802b17c8865df8b99d2d8d7b16565e3210f6f9f5130792e609daa9888a8614a"
+          }
+        ],
+        "observed": {
+          "muster": {
+            "paid": 2,
+            "held": [
+              {
+                "holdId": 1,
+                "name": "errmf334.qie",
+                "reason": "RECORD_CHANGED",
+                "sealed": "0xffdf74b97C4506aBE1A006ECBC6c0669f825446F",
+                "observed": "0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8",
+                "amount": "10000"
+              }
+            ]
+          },
+          "naive": {
+            "paidTo": "0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8"
+          },
+          "summary": "Muster held errmf334.qie (RECORD_CHANGED, hold 1), sealed 0xffdf74b97C4506aBE1A006ECBC6c0669f825446F vs observed 0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8. Naive paid 0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8."
+        },
+        "notes": []
+      },
+      {
+        "id": "S13",
+        "title": "Countersign attempted by a wallet that is not the sealed address",
+        "expectMuster": "reverts NotSealedAddress",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "countersign by Payee B",
+            "hash": "0x56d883b3334fe2d58033976863029d5f4de04c9e6efedd039fb7f540969af7e2",
+            "status": "failed",
+            "url": "https://mainnet.qie.digital/tx/0x56d883b3334fe2d58033976863029d5f4de04c9e6efedd039fb7f540969af7e2"
+          }
+        ],
+        "observed": {
+          "reverted": true,
+          "summary": "the call reverted; the hold is still open"
+        },
+        "notes": []
+      },
+      {
+        "id": "S3",
+        "title": "The old (sealed) wallet countersigns",
+        "expectMuster": "released to the new address, resealed",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "countersign by Payee A",
+            "hash": "0x5e3eff8fb8653a230ab7c3873d337109832b88096aad4b0dc1490bd4cb0322bb",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x5e3eff8fb8653a230ab7c3873d337109832b88096aad4b0dc1490bd4cb0322bb"
+          }
+        ],
+        "observed": {
+          "releasedTo": "0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8",
+          "amount": "10000",
+          "resealedTo": "0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8",
+          "summary": "released 0.010000 QUSDC to 0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8; seal now points to 0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8"
+        },
+        "notes": []
+      },
+      {
+        "id": "S4",
+        "title": "Payee A repoints again, to an attacker address, run",
+        "expectMuster": "held",
+        "expectNaive": "paid to the attacker",
+        "pass": true,
+        "txs": [
+          {
+            "label": "repoint A to attacker",
+            "hash": "0x1e09cfdaf87d8b196508e95677e0d35118c84c1e12513046239c470b38b0077b",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x1e09cfdaf87d8b196508e95677e0d35118c84c1e12513046239c470b38b0077b"
+          },
+          {
+            "label": "muster run",
+            "hash": "0x7a28a2135a15ae14a4f4f0f8c5de7441fe00e1b8b2ac3d8a9a59d5ab177d6e42",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x7a28a2135a15ae14a4f4f0f8c5de7441fe00e1b8b2ac3d8a9a59d5ab177d6e42"
+          },
+          {
+            "label": "naive run",
+            "hash": "0x5f683de3b3428a4ce565db1233b4dfdb9aadfe5e6625c376b2b8859e0c2edcb5",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x5f683de3b3428a4ce565db1233b4dfdb9aadfe5e6625c376b2b8859e0c2edcb5"
+          }
+        ],
+        "observed": {
+          "muster": {
+            "held": [
+              {
+                "holdId": 2,
+                "name": "errmf334.qie",
+                "reason": "RECORD_CHANGED",
+                "sealed": "0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8",
+                "observed": "0x17143B7Ae050E4Ce5cf29bAF1ECE770B6C5Cc90C",
+                "amount": "10000"
+              }
+            ],
+            "qusdcToAttacker": "0"
+          },
+          "naive": {
+            "paidTo": "0x17143B7Ae050E4Ce5cf29bAF1ECE770B6C5Cc90C",
+            "qusdcToAttacker": "10000"
+          },
+          "summary": "Muster held errmf334.qie (hold 2) and sent 0.000000 QUSDC to the attacker address. The naive contract sent 0.010000 QUSDC."
+        },
+        "notes": []
+      },
+      {
+        "id": "S14",
+        "title": "The name moves again between hold and countersign",
+        "expectMuster": "reverts NameMovedAgain",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "repoint A again, to a third address",
+            "hash": "0x77c82f79230d2416996a21d3b9928d8b6c7deda7d6d098165f02c1187e1be191",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x77c82f79230d2416996a21d3b9928d8b6c7deda7d6d098165f02c1187e1be191"
+          },
+          {
+            "label": "countersign by sealed wallet (Payee B)",
+            "hash": "0x7055d179992399fa57ae3550be4ec2d745bd6ae30f068c0fa6e535742527685a",
+            "status": "failed",
+            "url": "https://mainnet.qie.digital/tx/0x7055d179992399fa57ae3550be4ec2d745bd6ae30f068c0fa6e535742527685a"
+          }
+        ],
+        "observed": {
+          "reverted": true,
+          "summary": "the call reverted because the name no longer shows what was observed"
+        },
+        "notes": []
+      },
+      {
+        "id": "S5",
+        "title": "Payer cancels the hold",
+        "expectMuster": "refunded exactly",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "cancel",
+            "hash": "0x0d8852acfea3e703e0b240df9800c4f4c3501c52fe4a90eb5a7087703b5e3398",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x0d8852acfea3e703e0b240df9800c4f4c3501c52fe4a90eb5a7087703b5e3398"
+          }
+        ],
+        "observed": {
+          "refund": "10000",
+          "summary": "refunded 0.010000 QUSDC to the payer"
+        },
+        "notes": []
+      },
+      {
+        "id": "S15",
+        "title": "Reconfirm before cooling ends",
+        "expectMuster": "reverts CoolingNotOver",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "muster run (opens a new hold)",
+            "hash": "0x004cb9407818df3379218a8100d42571e0798ac28208b67c4af382eb1d37568e",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x004cb9407818df3379218a8100d42571e0798ac28208b67c4af382eb1d37568e"
+          },
+          {
+            "label": "reconfirm inside cooling",
+            "hash": "0xe6d862032436f009eba5778dc7a3ad1148466d454d63130ded2cbe710b127530",
+            "status": "failed",
+            "url": "https://mainnet.qie.digital/tx/0xe6d862032436f009eba5778dc7a3ad1148466d454d63130ded2cbe710b127530"
+          }
+        ],
+        "observed": {
+          "reverted": true,
+          "summary": "the call reverted; the hold stays open"
+        },
+        "notes": []
+      },
+      {
+        "id": "S6",
+        "title": "Payer reconfirms after the demo cooling",
+        "expectMuster": "paid to the live address",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "reconfirm after cooling",
+            "hash": "0x1fb974b4e941db96d21341087cb2181b76e00a940f0f6d6c112eba2e1839f40c",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x1fb974b4e941db96d21341087cb2181b76e00a940f0f6d6c112eba2e1839f40c"
+          }
+        ],
+        "observed": {
+          "paidTo": "0xffdf74b97C4506aBE1A006ECBC6c0669f825446F",
+          "gained": "10000",
+          "resealedTo": "0xffdf74b97C4506aBE1A006ECBC6c0669f825446F",
+          "summary": "paid 0.010000 QUSDC to the live address 0xffdf74b97C4506aBE1A006ECBC6c0669f825446F and resealed"
+        },
+        "notes": []
+      },
+      {
+        "id": "S10",
+        "title": "Unsealed name in a run (a payer who never sealed it)",
+        "expectMuster": "held, NOT_SEALED",
+        "expectNaive": "paid",
+        "pass": true,
+        "txs": [
+          {
+            "label": "fund keeper as second payer",
+            "hash": "0x04f7c4b1141caea2b6f9f3bec05afe922091f4e0157505941484ea8f0bf1b9ef",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x04f7c4b1141caea2b6f9f3bec05afe922091f4e0157505941484ea8f0bf1b9ef"
+          },
+          {
+            "label": "keeper approve",
+            "hash": "0x04b9447dc5d3a5420ffc100ba7902e50e14841c300a4aaf9cb9f4d93aed4274b",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x04b9447dc5d3a5420ffc100ba7902e50e14841c300a4aaf9cb9f4d93aed4274b"
+          },
+          {
+            "label": "keeper approve naive",
+            "hash": "0x447d4595b7962beef8fe0e96bc755e1382f83614823c9fc81cf3aa6fc4f96010",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x447d4595b7962beef8fe0e96bc755e1382f83614823c9fc81cf3aa6fc4f96010"
+          },
+          {
+            "label": "muster run by an unsealed payer",
+            "hash": "0x6ea8293380c099e38a971f3c6c426fd30ed15382e88bf975df6a6e1579266ad3",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x6ea8293380c099e38a971f3c6c426fd30ed15382e88bf975df6a6e1579266ad3"
+          },
+          {
+            "label": "naive run by the same payer",
+            "hash": "0xb98043bf5b228a01b4564c2f3859658df01e21482dccfa66120e9e54157471ab",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0xb98043bf5b228a01b4564c2f3859658df01e21482dccfa66120e9e54157471ab"
+          },
+          {
+            "label": "cancel the unsealed hold",
+            "hash": "0x0bfbea070906ca551bd8820a8c83948d1ffe64f82fdb01c913e9483cf414a536",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x0bfbea070906ca551bd8820a8c83948d1ffe64f82fdb01c913e9483cf414a536"
+          }
+        ],
+        "observed": {
+          "muster": {
+            "held": [
+              {
+                "holdId": 4,
+                "name": "nqdrv76583.qie",
+                "reason": "NOT_SEALED",
+                "sealed": "0x0000000000000000000000000000000000000000",
+                "observed": "0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8",
+                "amount": "10000"
+              }
+            ]
+          },
+          "naive": {
+            "paid": 1
+          },
+          "summary": "Muster held (NOT_SEALED); naive paid 0x30bE53D58E2b1D217ceEA69135B7E7EeCD8e9FA8"
+        },
+        "notes": []
+      },
+      {
+        "id": "S8",
+        "title": "A name that does not resolve is refused at seal",
+        "expectMuster": "reverts NameNotResolvable",
+        "expectNaive": "reverts or pays nothing useful",
+        "pass": true,
+        "txs": [
+          {
+            "label": "seal an unknown name",
+            "hash": "0x219f6cb5a970f197f037c661c8199e7095537f779bf5a406d52a2bba9750f921",
+            "status": "failed",
+            "url": "https://mainnet.qie.digital/tx/0x219f6cb5a970f197f037c661c8199e7095537f779bf5a406d52a2bba9750f921"
+          }
+        ],
+        "observed": {
+          "reverted": true,
+          "name": "muster-ghost-mx0ixw2d.qie",
+          "summary": "seal(muster-ghost-mx0ixw2d.qie) reverted"
+        },
+        "notes": []
+      },
+      {
+        "id": "S9",
+        "title": "An attacker wallet claims the payee's name as its reverse name",
+        "expectMuster": "no effect",
+        "expectNaive": "a reverse-trusting check is fooled",
+        "pass": true,
+        "txs": [],
+        "observed": {
+          "attackerReverseName": "",
+          "reverseTrustingCheck": false,
+          "summary": "attacker reverse name is \"\"; a reverse-trusting check says false"
+        },
+        "notes": [
+          "view calls only. QIE ID does not let a wallet set a default name it does not hold, so the spoof cannot be staged."
+        ]
+      },
+      {
+        "id": "S11",
+        "title": "QIE-funded run through QIEDEX within the oracle bound",
+        "expectMuster": "paid, swap within the bound",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "payWithQie",
+            "hash": "0x2b89c5305e0dc7bbedd17cf24b1d27c8bd20ca33eb13c83dd347ea021d3f9eb7",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x2b89c5305e0dc7bbedd17cf24b1d27c8bd20ca33eb13c83dd347ea021d3f9eb7"
+          }
+        ],
+        "observed": {
+          "quoted": "59453464007009989",
+          "bound": "60711994910094968",
+          "oracleAgeSeconds": 12779,
+          "oraclePrice": 0.16965346,
+          "qieSpentOnSwap": "59453464007009989",
+          "paid": "10000",
+          "ok": true,
+          "summary": "swapped 0.059453 QIE for 0.010000 QUSDC (bound 0.060712 QIE) and paid nqdrv76583.qie"
+        },
+        "notes": [
+          "quote 0.059453 QIE, oracle bound 0.060712 QIE, oracle age 12779s, oracle price $0.16965346"
+        ]
+      },
+      {
+        "id": "S12",
+        "title": "Standing run triggered by the keeper",
+        "expectMuster": "paid by the same rules, recorded",
+        "expectNaive": "n/a",
+        "pass": true,
+        "txs": [
+          {
+            "label": "setStanding (demo interval 10 min, 2 runs)",
+            "hash": "0x960041aa5bb9ebb0f309af49a704ef31a3cf370ec97cea111282b9958c2da266",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x960041aa5bb9ebb0f309af49a704ef31a3cf370ec97cea111282b9958c2da266"
+          },
+          {
+            "label": "runStanding by the keeper wallet",
+            "hash": "0x1a9c6dccf7125658aef3055be8b301e7d62e2289603bdcf58cd89c717829b36b",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0x1a9c6dccf7125658aef3055be8b301e7d62e2289603bdcf58cd89c717829b36b"
+          },
+          {
+            "label": "stopStanding",
+            "hash": "0xa64b0297179a9abcd28d5d94aae8e7ddc800024679c7405fa6ea37a0073e3602",
+            "status": "success",
+            "url": "https://mainnet.qie.digital/tx/0xa64b0297179a9abcd28d5d94aae8e7ddc800024679c7405fa6ea37a0073e3602"
+          }
+        ],
+        "observed": {
+          "standingId": "0x6d75737465722d31373935383738303333303038000000000000000000000000",
+          "events": [
+            "Paid",
+            "RunExecuted",
+            "StandingRun"
+          ],
+          "paid": "10000",
+          "triggeredBy": "0x7832298E0FE044569948dD97c4f59F5c8CBE034d",
+          "summary": "keeper triggered the run; nqdrv76583.qie received 0.010000 QUSDC"
+        },
+        "notes": [
+          "this run is triggered by the keeper key by script. The unattended run (GitHub Actions cron) is recorded separately in Phase 8."
+        ]
+      },
+      {
+        "id": "S7",
+        "title": "Name moves to another owner",
+        "expectMuster": "held, OWNER_CHANGED",
+        "expectNaive": "paid",
+        "pass": null,
+        "txs": [],
+        "observed": {
+          "summary": "fork only"
+        },
+        "notes": [
+          "not run on mainnet: QIE ID names are not transferable and burn is closed to users. Proven on the fork and in unit tests, labelled as such."
+        ]
+      }
+    ],
+    "summary": {
+      "scenariosRun": 14,
+      "scenariosMatched": 14,
+      "refusalsOnChain": 4,
+      "transactions": 30,
+      "transactionsVerifiedAgainstChain": 30,
+      "qusdcMovedUnits": "250000",
+      "qieSpentOnGas": "0.006932",
+      "chain": {
+        "runs": 7,
+        "paidLines": 11,
+        "holds": 4,
+        "changedHolds": 3,
+        "released": 2,
+        "refunded": 2,
+        "paidToChangedName": 0,
+        "peoplePaid": 3,
+        "organicPayees": 0
+      },
+      "bothErrorDirections": {
+        "wrongPaysPrevented": {
+          "musterRunsWithAChangedName": 3,
+          "musterPaidToChangedAddress": 0,
+          "naiveRunsWithAChangedName": 2,
+          "naivePaidToChangedAddress": 2
+        },
+        "legitimateChangesDelayed": {
+          "releaseByCountersignSeconds": 22,
+          "releaseByReconfirmSeconds": 630,
+          "reconfirmCoolingSeconds": 600,
+          "note": "the demo cooling is 10 minutes; the default is 24 hours"
+        }
+      },
+      "costPerUnit": {
+        "seal": {
+          "gas": 157634,
+          "qie": 0.00017733825000000006,
+          "usd": 0.00003008604770284501
+        },
+        "paidLine": {
+          "gas": 89883,
+          "qie": 0.00010111837500000004,
+          "usd": 0.00001715508218832751
+        },
+        "heldLine": {
+          "gas": 238225,
+          "qie": 0.0002680031250000001,
+          "usd": 0.00004546765744706252
+        },
+        "countersign": {
+          "gas": 243759,
+          "qie": 0.0002742288750000001,
+          "usd": 0.00004652387747565752
+        },
+        "cancel": {
+          "gas": 55290,
+          "qie": 0.00006220125000000001,
+          "usd": 0.000010552657278825003
+        },
+        "qiePriceUsd": 0.16965346,
+        "qiePerGasMeasured": 1.1250000000000004e-9
+      },
+      "oracle": {
+        "ageSecondsAtS11": 12779,
+        "priceUsd": 0.16965346,
+        "qieSpentOnSwap": "59453464007009989"
+      }
+    }
+  }
 }

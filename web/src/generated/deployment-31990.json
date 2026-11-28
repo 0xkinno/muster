@@ -4,7 +4,7 @@
   "muster": "0x27a71f5d3da1109b91e3435931092990d5c70a44",
   "naive": "0x08806336be8915f1d7ffcd5430bc8a1bc2ead986",
   "owner": "0x17143B7Ae050E4Ce5cf29bAF1ECE770B6C5Cc90C",
-  "deployBlock": 12236545,
+  "deployBlock": 12236854,
   "deployTx": "0x259cbbe61de1fde75f488f11172d87c93a6c5b7a331400a113a805ad3316b71b",
   "naiveTx": "0x329e0f454ada3c08bf54b0cf06eb5a4249de327cd0005d061a15adcca584642d",
   "deployGas": {

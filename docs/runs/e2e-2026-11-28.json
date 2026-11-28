@@ -1,6 +1,6 @@
 {
  "ok": true,
- "passed": 41,
+ "passed": 43,
  "results": [
   {
    "name": "payer page asks for a wallet first",
@@ -24,6 +24,11 @@
   },
   {
    "name": "page shows the payer app after connecting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cooling set from the UI is stored on chain",
    "ok": true,
    "detail": ""
   },
@@ -75,10 +80,25 @@
   {
    "name": "QIE funded run shows the quote, the oracle bound and the price age",
    "ok": true,
-   "detail": "Swap quote 0.1784 QIE. Oracle bound 0.1821 QIE. Price age 3.7 hours."
+   "detail": "Swap quote 0.1784 QIE. Oracle bound 0.1821 QIE. Price age 4.1 hours."
   },
   {
    "name": "QIE funded run paid all three from a real QIEDEX swap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "standing payroll is scheduled and listed (approval and schedule in one sheet)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a due standing run was triggered from the UI and paid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "standing payroll stops",
    "ok": true,
    "detail": ""
   },
@@ -158,16 +178,6 @@
    "detail": ""
   },
   {
-   "name": "standing payroll is scheduled and listed",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "name": "standing payroll stops",
-   "ok": true,
-   "detail": ""
-  },
-  {
    "name": "check page works with no wallet",
    "ok": true,
    "detail": ""
@@ -200,7 +210,7 @@
   {
    "name": "every transaction the wallet received carried explicit gas",
    "ok": true,
-   "detail": "16 sends"
+   "detail": "18 sends"
   },
   {
    "name": "no console errors in any page",

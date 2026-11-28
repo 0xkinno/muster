@@ -76,7 +76,7 @@ export default function Landing() {
             ["1", "Seal once", "Confirm each payee. The contract reads QIE ID itself and stores the owner and payout address. No page can fake it."],
             ["2", "Pay by name", "One signed run pays every line. Inside the transaction the contract reads each name again and compares."],
             ["3", "Held if changed", "A name that moved is held with a plain reason. The payee countersigns, or you reconfirm after a cooling period, or you cancel and get a refund."],
-          ].map(([n, t, b], i) => (<Reveal key={n} delay={i * 0.1}><Card className="h-full"><span className="display text-5xl text-lilac-300">{n}</span><h3 className="text-xl mt-2">{t}</h3><p className="mt-2 text-slate">{b}</p></Card></Reveal>))}
+          ].map(([n, t, b], i) => (<li key={n}><Reveal delay={i * 0.1} className="h-full"><Card className="h-full"><span className="display text-5xl text-lilac-300">{n}</span><h3 className="text-xl mt-2">{t}</h3><p className="mt-2 text-slate">{b}</p></Card></Reveal></li>))}
         </ol>
       </section>
 

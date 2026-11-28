@@ -20,7 +20,7 @@ export function Markdown({ text }: { text: string }) {
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
-    if (l.startsWith("```")) { const buf: string[] = []; i++; while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]); i++; blocks.push(<pre key={k++} className="mono text-[12px] bg-white/70 border border-lilac-200 rounded-xl p-4 overflow-x-auto my-4">{buf.join("\n")}</pre>); continue; }
+    if (l.startsWith("```")) { const buf: string[] = []; i++; while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]); i++; blocks.push(<pre key={k++} tabIndex={0} className="mono text-[12px] bg-white/70 border border-lilac-200 rounded-xl p-4 overflow-x-auto my-4">{buf.join("\n")}</pre>); continue; }
     const h = l.match(/^(#{1,4})\s+(.*)/);
     if (h) { const n = h[1].length; blocks.push(n === 1 ? <h2 key={k++} className="text-3xl mt-8 mb-2">{inline(h[2])}</h2> : n === 2 ? <h3 key={k++} className="text-2xl mt-8 mb-2">{inline(h[2])}</h3> : <h4 key={k++} className="display text-xl mt-6 mb-1">{inline(h[2])}</h4>); i++; continue; }
     if (l.startsWith("|")) { const rows: string[][] = []; while (i < lines.length && lines[i].startsWith("|")) { if (!/^\|[\s:|-]+\|?$/.test(lines[i])) rows.push(lines[i].split("|").slice(1, -1).map((c) => c.trim())); i++; } blocks.push(<div key={k++} className="overflow-x-auto my-4"><table className="t"><thead><tr>{rows[0].map((c, j) => <th key={j}>{inline(c)}</th>)}</tr></thead><tbody>{rows.slice(1).map((r, a) => <tr key={a}>{r.map((c, j) => <td key={j}>{inline(c)}</td>)}</tr>)}</tbody></table></div>); continue; }
