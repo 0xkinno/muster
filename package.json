@@ -1,0 +1,14 @@
+{
+  "name": "muster",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT",
+  "scripts": {
+    "probe": "node scripts/probe.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "viem": "^2.58.8"
+  }
+}

@@ -1,0 +1,1905 @@
+{
+ "generatedAt": "2026-11-27T19:41:30.537Z",
+ "rpcs": [
+  {
+   "url": "https://rpc1mainnet.qie.digital/",
+   "ms": 1947,
+   "ok": true,
+   "v": {
+    "chainId": 1990,
+    "block": 12217147
+   }
+  },
+  {
+   "url": "https://rpc2mainnet.qie.digital/",
+   "ms": 2162,
+   "ok": true,
+   "v": {
+    "chainId": 1990,
+    "block": 12217148
+   }
+  },
+  {
+   "url": "https://rpc3mainnet.qie.digital/",
+   "ms": 2175,
+   "ok": true,
+   "v": {
+    "chainId": 1990,
+    "block": 12217149
+   }
+  },
+  {
+   "url": "https://rpc4mainnet.qie.digital/",
+   "ms": 2006,
+   "ok": true,
+   "v": {
+    "chainId": 1990,
+    "block": 12217149
+   }
+  }
+ ],
+ "addresses": {
+  "QUSDC": "0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5",
+  "WQIE": "0x0087904D95BEe9E5F24dc8852804b547981A9139",
+  "ROUTER": "0x08cd2e72e156D8563B4351eb4065C262A9f553Ef",
+  "ORACLE_QIE_USD": "0x3Bc617cF3A4Bb77003e4c556B87b13D556903D17",
+  "REG_A": "0x26cCB3fABd6db18834987134d715Ba2346CE7223",
+  "REG_B": "0x1D69d75AD7b77b91C3760F84faC52E651710f62e",
+  "META_WALLET": "0x8777d01d509D0eA71FB38F88F79867da558d5018",
+  "META_HOVR": "0xCFBcBCA93c607590b211c81C7DBcdbd7eD6CC6ED",
+  "REVERSE": "0x76ec8ed377cC0d36D1B48027ac7892Ec6799171E"
+ },
+ "chain": {
+  "head": 12217149,
+  "blockTimeSeconds": 3.615,
+  "gasLimit": "4294967295",
+  "baseFee": "1000000000"
+ },
+ "gasPrice": "1125000000",
+ "qusdc": {
+  "decimals": 6
+ },
+ "dex": {
+  "factory": "0x8E23128a5511223bE6c0d64106e2D4508C08398C",
+  "pair": "0x73a3cCF7da7e473ed2e9994aE764f0E30f4e4DFe",
+  "reserveWqie": "28742253327770296206383",
+  "reserveQusdc": "4552124907",
+  "qieNeededFor10Qusdc": "63469719870496561800",
+  "qieNeededFor1Qusdc": "6334420640063862080",
+  "impliedQiePriceUsd": 0.1583774540947982
+ },
+ "oracle": {
+  "decimals": 8,
+  "latestRound": 20370,
+  "latestPrice": 0.16022582,
+  "latestUpdatedAt": 1795800501,
+  "latestAgeSeconds": 7991,
+  "roundsRead": 500,
+  "gapSeconds": {
+   "min": 58,
+   "median": 1980,
+   "p90": 39417,
+   "p99": 198118,
+   "max": 423002
+  },
+  "priceRange": {
+   "min": 0.11892323,
+   "max": 0.27448471
+  },
+  "spanHours": 2099.4630555555555,
+  "deviationFromDexPct": 1.167063781752318
+ },
+ "names": [
+  {
+   "name": "zwllk0896.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xd4663b62b933d7e2e6670c435fe0ac5f6764b105",
+   "regA": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+    "qie": "",
+    "currency": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105"
+   },
+   "owner": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+   "reverse": "testtest99.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "pddac80291.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x6d23b3afd05af343eb97b4dd8695d0f284ba6d82",
+   "regA": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+    "qie": "",
+    "currency": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82"
+   },
+   "owner": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "reverse": "ashishkumar.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "zfmsp1672.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x6d23b3afd05af343eb97b4dd8695d0f284ba6d82",
+   "regA": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+    "qie": "",
+    "currency": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82"
+   },
+   "owner": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "reverse": "ashishkumar.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "xcxfv276.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x5e690c69ad9ac26229858f9a9a152c4c1c63da21",
+   "regA": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+    "qie": "",
+    "currency": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21"
+   },
+   "owner": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "asdad.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x5e690c69ad9ac26229858f9a9a152c4c1c63da21",
+   "regA": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x5e690c69ad9ac26229858f9a9a152c4c1c63da21",
+    "qie": "",
+    "currency": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21"
+   },
+   "owner": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "codkt13397.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x60c15d493f096c2568c05d7cb85b3ad12d4e7f2f",
+   "regA": "0x60c15d493f096c2568c05d7CB85b3Ad12D4E7F2f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x60c15d493f096c2568c05d7CB85b3Ad12D4E7F2f",
+    "qie": "",
+    "currency": "0x60c15d493f096c2568c05d7CB85b3Ad12D4E7F2f"
+   },
+   "owner": "0x60c15d493f096c2568c05d7CB85b3Ad12D4E7F2f",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "x12d21d12d11.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+    "qie": "",
+    "currency": "0xE63A7e2C9B068056916d02807A976d42d460C92f"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "bqvsj00572.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x6d23b3afd05af343eb97b4dd8695d0f284ba6d82",
+   "regA": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+    "qie": "",
+    "currency": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82"
+   },
+   "owner": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "reverse": "ashishkumar.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "gzlmc2045.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x79e305b50f16d50e068dc005fe8e4f0918198eab",
+   "regA": "0x79e305B50f16d50e068dC005FE8E4f0918198eab",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x79e305b50f16d50e068dc005fe8e4f0918198eab",
+    "qie": "",
+    "currency": "0x79e305B50f16d50e068dC005FE8E4f0918198eab"
+   },
+   "owner": "0x79e305B50f16d50e068dC005FE8E4f0918198eab",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "stag3.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x48cdc71408dd72ab29161fd1579382aa2ffa1068",
+   "regA": "0x48CDc71408dd72AB29161FD1579382Aa2FFa1068",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x48cdc71408dd72ab29161fd1579382aa2ffa1068",
+    "qie": "",
+    "currency": "0x48CDc71408dd72AB29161FD1579382Aa2FFa1068"
+   },
+   "owner": "0x48CDc71408dd72AB29161FD1579382Aa2FFa1068",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "wtestmsmwj8qgcj36z.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xdccb57fa9f89d15adffa3fa535efb2089d93d508",
+   "regA": "0xdcCb57Fa9f89D15AdFfA3fA535EFb2089d93D508",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xdcCb57Fa9f89D15AdFfA3fA535EFb2089d93D508",
+    "qie": "",
+    "currency": "0xdcCb57Fa9f89D15AdFfA3fA535EFb2089d93D508"
+   },
+   "owner": "0xdcCb57Fa9f89D15AdFfA3fA535EFb2089d93D508",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "wtestmshcshsw559sep.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xd4663b62b933d7e2e6670c435fe0ac5f6764b105",
+   "regA": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+    "qie": "",
+    "currency": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105"
+   },
+   "owner": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+   "reverse": "testtest99.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "wtestmsfu3nndsgc81s.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x6d23b3afd05af343eb97b4dd8695d0f284ba6d82",
+   "regA": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+    "qie": "",
+    "currency": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82"
+   },
+   "owner": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "reverse": "ashishkumar.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "coke.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x790b5e747a33196c8da58afd9abc53efcc32a0f3",
+   "regA": "0x790b5E747A33196c8dA58AFD9aBc53eFCc32a0f3",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x790b5E747A33196c8dA58AFD9aBc53eFCc32a0f3",
+    "qie": "",
+    "currency": "0x790b5E747A33196c8dA58AFD9aBc53eFCc32a0f3"
+   },
+   "owner": "0x790b5E747A33196c8dA58AFD9aBc53eFCc32a0f3",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "wtestms8vc18lzrzx.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+    "qie": "",
+    "currency": "0xE63A7e2C9B068056916d02807A976d42d460C92f"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "jokerai.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xd4663b62b933d7e2e6670c435fe0ac5f6764b105",
+   "regA": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xd4663b62b933d7e2e6670c435fe0ac5f6764b105",
+    "qie": "",
+    "currency": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105"
+   },
+   "owner": "0xd4663B62b933d7e2E6670C435fe0Ac5f6764b105",
+   "reverse": "testtest99.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "spacexai.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x5e690c69ad9ac26229858f9a9a152c4c1c63da21",
+   "regA": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x5e690c69ad9ac26229858f9a9a152c4c1c63da21",
+    "qie": "0x5e690c69ad9ac26229858f9a9a152c4c1c63da21",
+    "currency": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21"
+   },
+   "owner": "0x5E690C69AD9Ac26229858F9a9a152c4c1C63Da21",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "toyoutr.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x90b5a9fc2481c1bd83f2f24ef7f253aeea3b301c",
+   "regA": "0x90b5A9Fc2481C1bD83f2f24ef7f253aEeA3b301C",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x90b5A9Fc2481C1bD83f2f24ef7f253aEeA3b301C"
+   },
+   "owner": "0x90b5A9Fc2481C1bD83f2f24ef7f253aEeA3b301C",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "123123.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+    "qie": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+    "currency": "0xE63A7e2C9B068056916d02807A976d42d460C92f"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "parohghvhgvhyash2.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x309863ffd1f3bccc6adbf3caefe0a98fb45ff99d",
+   "regA": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d"
+   },
+   "owner": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d",
+   "reverse": "sonet.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "hsdfbdrpc1.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x6d681b224fc32b591843a4519943b9fe06910f4b",
+   "regA": "0x6D681B224fC32B591843a4519943B9fe06910f4B",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x6D681B224fC32B591843a4519943B9fe06910f4B"
+   },
+   "owner": "0x6D681B224fC32B591843a4519943B9fe06910f4B",
+   "reverse": "iamyashpatwa.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "pleasebelast.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x309863ffd1f3bccc6adbf3caefe0a98fb45ff99d",
+   "regA": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d"
+   },
+   "owner": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d",
+   "reverse": "sonet.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "yashhsdfs.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x309863ffd1f3bccc6adbf3caefe0a98fb45ff99d",
+   "regA": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d"
+   },
+   "owner": "0x309863FFD1f3BcCc6aDBF3cAEFe0A98fB45FF99d",
+   "reverse": "sonet.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "test098655.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x10e8b26d84103a93c65dafd2e94777a2d9c15301",
+   "regA": "0x10E8b26D84103A93c65daFd2E94777A2D9C15301",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x10E8b26D84103A93c65daFd2E94777A2D9C15301"
+   },
+   "owner": "0x10E8b26D84103A93c65daFd2E94777A2D9C15301",
+   "reverse": "teststake543.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "tarunn.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xE63A7e2C9B068056916d02807A976d42d460C92f"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "ghghd.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xb9b34252f64c0d83088d9f106aba19dc4b704fae",
+   "regA": "0xB9b34252F64c0d83088D9f106Aba19dC4B704fae",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xB9b34252F64c0d83088D9f106Aba19dC4B704fae"
+   },
+   "owner": "0xB9b34252F64c0d83088D9f106Aba19dC4B704fae",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "nft.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xfd7019d3aab87990a02ab1384e2a062b57b5661f",
+   "regA": "0xfd7019D3AAB87990a02ab1384e2a062B57b5661f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xfd7019D3AAB87990a02ab1384e2a062B57b5661f"
+   },
+   "owner": "0xfd7019D3AAB87990a02ab1384e2a062B57b5661f",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "soaibsir.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xb9b34252f64c0d83088d9f106aba19dc4b704fae",
+   "regA": "0xB9b34252F64c0d83088D9f106Aba19dC4B704fae",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xB9b34252F64c0d83088D9f106Aba19dC4B704fae"
+   },
+   "owner": "0xB9b34252F64c0d83088D9f106Aba19dC4B704fae",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "anil.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x67abf7c1dfcc86bdc36d19995c72b301016c724a",
+   "regA": "0x67ABf7c1dFcC86BDC36D19995c72B301016c724a",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x67ABf7c1dFcC86BDC36D19995c72B301016c724a"
+   },
+   "owner": "0x67ABf7c1dFcC86BDC36D19995c72B301016c724a",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "0225.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x9da7d850067a08e64971b9da1135e917c9ef0b79",
+   "regA": "0x9DA7d850067A08E64971b9DA1135e917C9EF0B79",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x9DA7d850067A08E64971b9DA1135e917C9EF0B79"
+   },
+   "owner": "0x9DA7d850067A08E64971b9DA1135e917C9EF0B79",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "xero8989898.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x2c0d59a5df87e7216255d6e67a466ef686b5a2a8",
+   "regA": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8"
+   },
+   "owner": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "ankittest19.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x317558a7b682aa333dc6e331fd4c7feedc759467",
+   "regA": "0x317558a7B682aa333dC6E331FD4C7fEEDC759467",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x317558a7B682aa333dC6E331FD4C7fEEDC759467"
+   },
+   "owner": "0x317558a7B682aa333dC6E331FD4C7fEEDC759467",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "bunty20.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x8d0473d4e8e8d847e70ac83afbf62b037963548e",
+   "regA": "0x8D0473D4e8E8D847E70ac83Afbf62b037963548e",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x8D0473D4e8E8D847E70ac83Afbf62b037963548e"
+   },
+   "owner": "0x8D0473D4e8E8D847E70ac83Afbf62b037963548e",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "ankittest25.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x317558a7b682aa333dc6e331fd4c7feedc759467",
+   "regA": "0x317558a7B682aa333dC6E331FD4C7fEEDC759467",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x317558a7B682aa333dC6E331FD4C7fEEDC759467"
+   },
+   "owner": "0x317558a7B682aa333dC6E331FD4C7fEEDC759467",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "newipfstest.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe856510414d45948b636ad97d05e2e72b86b2890",
+   "regA": "0xe856510414d45948b636Ad97d05E2e72B86b2890",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xe856510414d45948b636Ad97d05E2e72B86b2890"
+   },
+   "owner": "0xe856510414d45948b636Ad97d05E2e72B86b2890",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "ved4.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x2c0d59a5df87e7216255d6e67a466ef686b5a2a8",
+   "regA": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8"
+   },
+   "owner": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "likemepls.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x73e42fa2f319a8ef341ad9b2c6087681ec65c961",
+   "regA": "0x73E42FA2F319A8Ef341Ad9b2c6087681ec65C961",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x73E42FA2F319A8Ef341Ad9b2c6087681ec65C961"
+   },
+   "owner": "0x73E42FA2F319A8Ef341Ad9b2c6087681ec65C961",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "vedt1.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x2c0d59a5df87e7216255d6e67a466ef686b5a2a8",
+   "regA": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8"
+   },
+   "owner": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "vedp.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x2c0d59a5df87e7216255d6e67a466ef686b5a2a8",
+   "regA": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8"
+   },
+   "owner": "0x2c0D59a5Df87E7216255D6E67A466Ef686b5a2A8",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "testyyy.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x24e3f0e3cb93234042274fbf448d0cae22d5ec94",
+   "regA": "0x24e3F0e3Cb93234042274Fbf448d0caE22d5eC94",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x24e3F0e3Cb93234042274Fbf448d0caE22d5eC94"
+   },
+   "owner": "0x24e3F0e3Cb93234042274Fbf448d0caE22d5eC94",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "yvsfi03592.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x36c7c5cce2428832ddf38924551eef23d3e5fec0",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x36c7C5cce2428832dDf38924551eEf23D3e5FeC0",
+   "wallet": {
+    "evm": "0x36c7c5cce2428832ddf38924551eef23d3e5fec0",
+    "qie": "",
+    "currency": "0x36c7C5cce2428832dDf38924551eEf23D3e5FeC0"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x36c7C5cce2428832dDf38924551eEf23D3e5FeC0",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "jydgc2403.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x4c3737f4573a237685967aee5b8807d0ba9ec5a9",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x4c3737f4573a237685967AEe5b8807d0Ba9eC5a9",
+   "wallet": {
+    "evm": "0x4c3737f4573a237685967aee5b8807d0ba9ec5a9",
+    "qie": "",
+    "currency": "0x4c3737f4573a237685967AEe5b8807d0Ba9eC5a9"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x4c3737f4573a237685967AEe5b8807d0Ba9eC5a9",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "odmaf9721.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x815d4d285c58c0a5fe85fb8838dc6e07bf148275",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x815d4D285c58C0A5Fe85fb8838DC6e07BF148275",
+   "wallet": {
+    "evm": "0x815d4d285c58c0a5fe85fb8838dc6e07bf148275",
+    "qie": "",
+    "currency": "0x815d4D285c58C0A5Fe85fb8838DC6e07BF148275"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x815d4D285c58C0A5Fe85fb8838DC6e07BF148275",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "nhrfz538.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xc72e54b3af0d7557d864c9bf62395ab1eed27810",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xC72e54b3aF0D7557D864C9BF62395aB1eEd27810",
+   "wallet": {
+    "evm": "0xc72e54b3af0d7557d864c9bf62395ab1eed27810",
+    "qie": "",
+    "currency": "0xC72e54b3aF0D7557D864C9BF62395aB1eEd27810"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xC72e54b3aF0D7557D864C9BF62395aB1eEd27810",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "wlvbs666.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x450947e62e36c6f5368b49da89f77f90809c37f2",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x450947E62E36c6F5368b49DA89F77f90809c37F2",
+   "wallet": {
+    "evm": "0x450947e62e36c6f5368b49da89f77f90809c37f2",
+    "qie": "",
+    "currency": "0x450947E62E36c6F5368b49DA89F77f90809c37F2"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x450947E62E36c6F5368b49DA89F77f90809c37F2",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "btykp06500.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x81627948f3f689f79e7e9983b355eb17a3e892fc",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x81627948F3f689F79E7e9983B355eB17A3E892fc",
+   "wallet": {
+    "evm": "0x81627948f3f689f79e7e9983b355eb17a3e892fc",
+    "qie": "",
+    "currency": "0x81627948F3f689F79E7e9983B355eB17A3E892fc"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x81627948F3f689F79E7e9983B355eB17A3E892fc",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "bxddq932.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xc138cb519f5b5029a15df5934dba54a1033f97d6",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xc138CB519f5b5029a15dF5934dbA54a1033f97D6",
+   "wallet": {
+    "evm": "0xc138cb519f5b5029a15df5934dba54a1033f97d6",
+    "qie": "",
+    "currency": "0xc138CB519f5b5029a15dF5934dbA54a1033f97D6"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xc138CB519f5b5029a15dF5934dbA54a1033f97D6",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "icnwo862.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x9b5c7ac9bfd9f51bd986ca77b9f9bad842b0f83f",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x9b5C7aC9BFd9f51bd986cA77b9f9baD842B0F83F",
+   "wallet": {
+    "evm": "0x9b5c7ac9bfd9f51bd986ca77b9f9bad842b0f83f",
+    "qie": "",
+    "currency": "0x9b5C7aC9BFd9f51bd986cA77b9f9baD842B0F83F"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x9b5C7aC9BFd9f51bd986cA77b9f9baD842B0F83F",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "lfsyi45096.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x1cc82f8276f4773068b7ea12554a480fb3aa8a60",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x1cC82f8276f4773068b7eA12554A480fb3Aa8A60",
+   "wallet": {
+    "evm": "0x1cc82f8276f4773068b7ea12554a480fb3aa8a60",
+    "qie": "",
+    "currency": "0x1cC82f8276f4773068b7eA12554A480fb3Aa8A60"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x1cC82f8276f4773068b7eA12554A480fb3Aa8A60",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "xzmkk886.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xe1de00233ea5ac0668e2551685a059b7aee06797",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xe1de00233EA5aC0668E2551685a059B7aee06797",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xe1de00233EA5aC0668E2551685a059B7aee06797"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xe1de00233EA5aC0668E2551685a059B7aee06797",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "yxfoe1733.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x4c468e7e638116b327ba0baf68ce4e6fffceceee",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x4C468E7E638116B327Ba0BAf68Ce4e6fffCEceee",
+   "wallet": {
+    "evm": "0x4c468e7e638116b327ba0baf68ce4e6fffceceee",
+    "qie": "",
+    "currency": "0x4C468E7E638116B327Ba0BAf68Ce4e6fffCEceee"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x4C468E7E638116B327Ba0BAf68Ce4e6fffCEceee",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "nvyrt004.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x337d4ddc97de1ded2649573e6dade12f89c72e4c",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x337D4ddC97dE1DeD2649573E6dADE12F89C72E4c",
+   "wallet": {
+    "evm": "0x337d4ddc97de1ded2649573e6dade12f89c72e4c",
+    "qie": "",
+    "currency": "0x337D4ddC97dE1DeD2649573E6dADE12F89C72E4c"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x337D4ddC97dE1DeD2649573E6dADE12F89C72E4c",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "gpizl1922.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xff79dc2c066ce7e69fcaa1d52eb71a7f2194553e",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xFf79dc2C066Ce7E69fCAa1D52eB71A7f2194553e",
+   "wallet": {
+    "evm": "0xff79dc2c066ce7e69fcaa1d52eb71a7f2194553e",
+    "qie": "",
+    "currency": "0xFf79dc2C066Ce7E69fCAa1D52eB71A7f2194553e"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xFf79dc2C066Ce7E69fCAa1D52eB71A7f2194553e",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "htwix2049.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x1f821bb21d1ffc011985739d6f577efacf15d6c7",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x1f821Bb21d1FFC011985739d6F577EfaCF15D6C7",
+   "wallet": {
+    "evm": "0x1f821bb21d1ffc011985739d6f577efacf15d6c7",
+    "qie": "",
+    "currency": "0x1f821Bb21d1FFC011985739d6F577EfaCF15D6C7"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x1f821Bb21d1FFC011985739d6F577EfaCF15D6C7",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "oxeot683.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xaef639a6e2c30f6a4a54a3ec14f7502113fc3182",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xaef639a6e2C30F6a4a54a3Ec14f7502113Fc3182",
+   "wallet": {
+    "evm": "0xaef639a6e2c30f6a4a54a3ec14f7502113fc3182",
+    "qie": "",
+    "currency": "0xaef639a6e2C30F6a4a54a3Ec14f7502113Fc3182"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xaef639a6e2C30F6a4a54a3Ec14f7502113Fc3182",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "sqqdx4226.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x11c0ea1475f89f8b1293a9bc6e75811e682e36f1",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x11c0eA1475F89f8b1293a9bC6e75811E682e36f1",
+   "wallet": {
+    "evm": "0x11c0ea1475f89f8b1293a9bc6e75811e682e36f1",
+    "qie": "",
+    "currency": "0x11c0eA1475F89f8b1293a9bC6e75811E682e36f1"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x11c0eA1475F89f8b1293a9bC6e75811E682e36f1",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "zmrym7105.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x316ad1f757ee4409d0c84c89ce67a03a91416160",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x316Ad1F757Ee4409D0c84c89CE67a03A91416160",
+   "wallet": {
+    "evm": "0x316ad1f757ee4409d0c84c89ce67a03a91416160",
+    "qie": "",
+    "currency": "0x316Ad1F757Ee4409D0c84c89CE67a03A91416160"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x316Ad1F757Ee4409D0c84c89CE67a03A91416160",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "rvvly403.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x0cbbfaf4482076ac714700119697bf7c9892588e",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x0cbBFAF4482076AC714700119697BF7c9892588e",
+   "wallet": {
+    "evm": "0x0cbbfaf4482076ac714700119697bf7c9892588e",
+    "qie": "",
+    "currency": "0x0cbBFAF4482076AC714700119697BF7c9892588e"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x0cbBFAF4482076AC714700119697BF7c9892588e",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "gofzc7121.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x8fc99709be96f36cec754707d7639c7f326a0293",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x8FC99709bE96f36CeC754707D7639c7F326A0293",
+   "wallet": {
+    "evm": "0x8fc99709be96f36cec754707d7639c7f326a0293",
+    "qie": "",
+    "currency": "0x8FC99709bE96f36CeC754707D7639c7F326A0293"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x8FC99709bE96f36CeC754707D7639c7F326A0293",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "kekte276.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x49fa70e645108b9de4add026f7f7b36bbe4a99cf",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x49Fa70e645108b9De4add026F7f7B36BBe4a99Cf",
+   "wallet": {
+    "evm": "0x49fa70e645108b9de4add026f7f7b36bbe4a99cf",
+    "qie": "",
+    "currency": "0x49Fa70e645108b9De4add026F7f7B36BBe4a99Cf"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x49Fa70e645108b9De4add026F7f7B36BBe4a99Cf",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "dloql74925.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x6be48c7e9c185067a9f23fe9fa47e604c77e8fbb",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x6BE48c7e9c185067A9f23fe9fA47E604c77e8Fbb",
+   "wallet": {
+    "evm": "0x6be48c7e9c185067a9f23fe9fa47e604c77e8fbb",
+    "qie": "",
+    "currency": "0x6BE48c7e9c185067A9f23fe9fA47E604c77e8Fbb"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x6BE48c7e9c185067A9f23fe9fA47E604c77e8Fbb",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "ajvro4362.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x741be5c7dfa79fcfc23c1e3744e9665a833e78db",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x741bE5c7DFa79fCFc23c1e3744E9665A833E78dB",
+   "wallet": {
+    "evm": "0x741be5c7dfa79fcfc23c1e3744e9665a833e78db",
+    "qie": "",
+    "currency": "0x741bE5c7DFa79fCFc23c1e3744E9665A833E78dB"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x741bE5c7DFa79fCFc23c1e3744E9665A833E78dB",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "oothe34583.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x9d15b44849b22105d0ca7fdf31beb47071a0d384",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x9d15b44849b22105d0cA7FDF31BEB47071a0D384",
+   "wallet": {
+    "evm": "0x9d15b44849b22105d0ca7fdf31beb47071a0d384",
+    "qie": "",
+    "currency": "0x9d15b44849b22105d0cA7FDF31BEB47071a0D384"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x9d15b44849b22105d0cA7FDF31BEB47071a0D384",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "cofzw572.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x7cd71f54e86268db28364f64fd40b298e5e4a2ad",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x7cd71f54e86268db28364F64FD40B298E5E4A2aD",
+   "wallet": {
+    "evm": "0x7cd71f54e86268db28364f64fd40b298e5e4a2ad",
+    "qie": "",
+    "currency": "0x7cd71f54e86268db28364F64FD40B298E5E4A2aD"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x7cd71f54e86268db28364F64FD40B298E5E4A2aD",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "ztbhu75933.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x35e5f979f92930edb44848bb0948ee6fee348fc4",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x35E5F979F92930EDB44848Bb0948ee6FeE348FC4",
+   "wallet": {
+    "evm": "0x35e5f979f92930edb44848bb0948ee6fee348fc4",
+    "qie": "",
+    "currency": "0x35E5F979F92930EDB44848Bb0948ee6FeE348FC4"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x35E5F979F92930EDB44848Bb0948ee6FeE348FC4",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "rrbwg305.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xcd37a4545bbf426b4433e3fa7df86f526eab2927",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xCd37a4545BBf426B4433E3Fa7df86F526eAB2927",
+   "wallet": {
+    "evm": "0xcd37a4545bbf426b4433e3fa7df86f526eab2927",
+    "qie": "",
+    "currency": "0xCd37a4545BBf426B4433E3Fa7df86F526eAB2927"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xCd37a4545BBf426B4433E3Fa7df86F526eAB2927",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "jdyho61426.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xfd1106154bfb127a3d9d749c0277c54078d26cbb",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xFD1106154Bfb127A3D9D749c0277c54078D26cBb",
+   "wallet": {
+    "evm": "0xfd1106154bfb127a3d9d749c0277c54078d26cbb",
+    "qie": "",
+    "currency": "0xFD1106154Bfb127A3D9D749c0277c54078D26cBb"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xFD1106154Bfb127A3D9D749c0277c54078D26cBb",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "xovkl0310.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x4170dddd849ae81b3772357359575b6a3270bee1",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x4170DDDD849ae81B3772357359575B6A3270BEe1",
+   "wallet": {
+    "evm": "0x4170dddd849ae81b3772357359575b6a3270bee1",
+    "qie": "",
+    "currency": "0x4170DDDD849ae81B3772357359575B6A3270BEe1"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x4170DDDD849ae81B3772357359575B6A3270BEe1",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "nnlio90299.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xf54b9a9ded7158e1be0647ba31d57b2ae6c47783",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xf54b9A9deD7158E1be0647bA31d57b2ae6C47783",
+   "wallet": {
+    "evm": "0xf54b9a9ded7158e1be0647ba31d57b2ae6c47783",
+    "qie": "",
+    "currency": "0xf54b9A9deD7158E1be0647bA31d57b2ae6C47783"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xf54b9A9deD7158E1be0647bA31d57b2ae6C47783",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "cxwnq43493.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x2d56ee9d319d7164815737f0e227696e92900993",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x2d56eE9d319D7164815737f0e227696e92900993",
+   "wallet": {
+    "evm": "0x2d56ee9d319d7164815737f0e227696e92900993",
+    "qie": "",
+    "currency": "0x2d56eE9d319D7164815737f0e227696e92900993"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x2d56eE9d319D7164815737f0e227696e92900993",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "sabqt282.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xce0f8a137161dd8f0afe3e616ae6edc82a900a7d",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xCe0f8a137161dd8F0Afe3e616aE6EdC82A900a7d",
+   "wallet": {
+    "evm": "0xce0f8a137161dd8f0afe3e616ae6edc82a900a7d",
+    "qie": "",
+    "currency": "0xCe0f8a137161dd8F0Afe3e616aE6EdC82A900a7d"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xCe0f8a137161dd8F0Afe3e616aE6EdC82A900a7d",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "mnavu471.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x1d69236aea75514424008ce39bfbfbe9d59642d1",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x1D69236AeA75514424008cE39bfbFbE9D59642D1",
+   "wallet": {
+    "evm": "0x1d69236aea75514424008ce39bfbfbe9d59642d1",
+    "qie": "",
+    "currency": "0x1D69236AeA75514424008cE39bfbFbE9D59642D1"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x1D69236AeA75514424008cE39bfbFbE9D59642D1",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "kupdg5859.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xe5d3a494941df7ebcc78e9bc6fa5f74605c3b7d4",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xE5d3a494941DF7EbCc78e9bC6fa5f74605c3B7d4",
+   "wallet": {
+    "evm": "0xe5d3a494941df7ebcc78e9bc6fa5f74605c3b7d4",
+    "qie": "",
+    "currency": "0xE5d3a494941DF7EbCc78e9bC6fa5f74605c3B7d4"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xE5d3a494941DF7EbCc78e9bC6fa5f74605c3B7d4",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "yejll9835.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x91d5a8bada5d8b75f74317157b69cf86823c6dc4",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x91d5A8BaDa5D8b75f74317157b69cF86823c6Dc4",
+   "wallet": {
+    "evm": "0x91d5a8bada5d8b75f74317157b69cf86823c6dc4",
+    "qie": "",
+    "currency": "0x91d5A8BaDa5D8b75f74317157b69cF86823c6Dc4"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x91d5A8BaDa5D8b75f74317157b69cF86823c6Dc4",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "krjcp62997.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xe12272797787a02640d542a457c33301f40d54a9",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xe12272797787A02640d542A457c33301F40d54a9",
+   "wallet": {
+    "evm": "0xe12272797787a02640d542a457c33301f40d54a9",
+    "qie": "",
+    "currency": "0xe12272797787A02640d542A457c33301F40d54a9"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xe12272797787A02640d542A457c33301F40d54a9",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "epmbm79874.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x7a0250ef3ac0949414c785fa8c9382603b4be067",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x7a0250eF3aC0949414c785fa8c9382603B4be067",
+   "wallet": {
+    "evm": "0x7a0250ef3ac0949414c785fa8c9382603b4be067",
+    "qie": "",
+    "currency": "0x7a0250eF3aC0949414c785fa8c9382603B4be067"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x7a0250eF3aC0949414c785fa8c9382603B4be067",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "lwmgo1509.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x53e616dbaf6609b5db1ad8545f4a2e732288e29b",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x53E616DbAF6609b5db1ad8545f4A2e732288e29b",
+   "wallet": {
+    "evm": "0x53e616dbaf6609b5db1ad8545f4a2e732288e29b",
+    "qie": "",
+    "currency": "0x53E616DbAF6609b5db1ad8545f4A2e732288e29b"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x53E616DbAF6609b5db1ad8545f4A2e732288e29b",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "yacbq971.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xc1b42328783f91e2090d1cb8c3f57844372a8f1b",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xC1b42328783f91E2090d1Cb8C3f57844372a8f1B",
+   "wallet": {
+    "evm": "0xc1b42328783f91e2090d1cb8c3f57844372a8f1b",
+    "qie": "",
+    "currency": "0xC1b42328783f91E2090d1Cb8C3f57844372a8f1B"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xC1b42328783f91E2090d1Cb8C3f57844372a8f1B",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "nmjsi47093.qie",
+   "mintedIn": "B",
+   "mintOwner": "0x4de23f3f0fb3318287378adbde030cf61714b2f3",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x4DE23f3f0Fb3318287378AdbdE030cf61714b2f3",
+   "wallet": {
+    "evm": "0x4de23f3f0fb3318287378adbde030cf61714b2f3",
+    "qie": "",
+    "currency": "0x4DE23f3f0Fb3318287378AdbdE030cf61714b2f3"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x4DE23f3f0Fb3318287378AdbdE030cf61714b2f3",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "eetxr5785.qie",
+   "mintedIn": "B",
+   "mintOwner": "0xe98e42273b0a56cc090ed0b9a48dba9d20739c55",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0xe98e42273B0A56cc090ed0B9A48dBa9D20739c55",
+   "wallet": {
+    "evm": "0xe98e42273b0a56cc090ed0b9a48dba9d20739c55",
+    "qie": "",
+    "currency": "0xe98e42273B0A56cc090ed0B9A48dBa9D20739c55"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0xe98e42273B0A56cc090ed0B9A48dBa9D20739c55",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "testqwe.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "testyu.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0xE63A7e2C9B068056916d02807A976d42d460C92f"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "testqa.qie",
+   "mintedIn": "A",
+   "mintOwner": "0xe63a7e2c9b068056916d02807a976d42d460c92f",
+   "regA": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "bc1qwu3zy358gyepq4g9tjr4d8ce0f328jvqwn6268",
+    "qie": "bc1qwu3zy358gyepq4g9tjr4d8ce0f328jvqwn6268",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "owner": "0xE63A7e2C9B068056916d02807A976d42d460C92f",
+   "reverse": "etherium.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "johnlennon.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x58dc8f5a74280bb4f41201dc486e64d688cdcd66",
+   "regA": "0x58dc8F5A74280bb4f41201dc486E64d688cdcd66",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "owner": "0x58dc8F5A74280bb4f41201dc486E64d688cdcd66",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "test102.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x5b84985e903e461997330e227dbd804f852817ed",
+   "regA": "0x5B84985e903E461997330E227dbd804F852817eD",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": "0x5B84985e903E461997330E227dbd804F852817eD",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "secproofreplay90538494.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x12e4582fb8d77b40a40e2669e73e6c0339573dcb",
+   "regA": "0x12e4582fb8d77B40a40e2669e73e6C0339573dCb",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x12e4582fb8d77B40a40e2669e73e6C0339573dCb",
+    "qie": "",
+    "currency": "0x12e4582fb8d77B40a40e2669e73e6C0339573dCb"
+   },
+   "owner": "0x12e4582fb8d77B40a40e2669e73e6C0339573dCb",
+   "reverse": "",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "secproof61485219.qie",
+   "mintedIn": "A",
+   "mintOwner": "0x6d23b3afd05af343eb97b4dd8695d0f284ba6d82",
+   "regA": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+    "qie": "",
+    "currency": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82"
+   },
+   "owner": "0x6D23b3afd05Af343eb97B4Dd8695d0f284ba6D82",
+   "reverse": "ashishkumar.qie",
+   "reverseMatchesName": false
+  },
+  {
+   "name": "no-such-name-xyz123.qie",
+   "mintedIn": "none",
+   "mintOwner": "0x0000000000000000000000000000000000000000",
+   "regA": "0x0000000000000000000000000000000000000000",
+   "regB": "0x0000000000000000000000000000000000000000",
+   "wallet": {
+    "evm": "",
+    "qie": "",
+    "currency": "0x0000000000000000000000000000000000000000"
+   },
+   "hovr": {
+    "evm": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "qie": "REVERT The contract function \"resolveMetadata\" reverted with the following reason:",
+    "currency": "REVERT The contract function \"resolveCurrency\" reverted with the following reason:"
+   },
+   "owner": null
+  }
+ ],
+ "nameSummary": {
+  "sampled": 88,
+  "inRegA": 47,
+  "inRegB": 40,
+  "inBoth": 0,
+  "withEvmRecord": 59,
+  "evmInWallet": 39,
+  "evmInHovr": 20,
+  "evmEqualsOwner": 59,
+  "evmDiffersFromOwner": 0,
+  "noRecord": 28,
+  "hovrReverts": 42,
+  "reverseMatches": 0,
+  "reverseChecked": 87
+ },
+ "access": {
+  "wallet": {
+   "name": "yvsfi03592.qie",
+   "byOwner": {
+    "ok": true,
+    "v": "ok"
+   },
+   "byRandom": {
+    "ok": false,
+    "err": "Execution reverted with reason: Metadata:Access denied."
+   },
+   "gasByOwner": "65344"
+  },
+  "hovr": {
+   "name": "zwllk0896.qie",
+   "byOwner": {
+    "ok": true,
+    "v": "ok"
+   },
+   "byRandom": {
+    "ok": false,
+    "err": "Execution reverted with reason: Metadata:Access denied."
+   },
+   "gasByOwner": "69329"
+  }
+ },
+ "eventTopics": {
+  "regA_DomainMinted": "0x0e431fa36c8fa113ab180c80dddb81b59911b7c16b785a5838ff15cd5fd04204",
+  "hovr_MetadataAdded": "0x6aa01c83d76a3e02521939d2db27e9624752a6e3fa0efb3d0fc956f007bccf74",
+  "hovr_CurrencyAdded": "0x703514dddaff56e286b7d908faba189cfc52396b7d0f5a1bf5d9772732019f0f",
+  "regBTopicSeenInLogs": "0xc0d18eeb43fdbf69b89f3372a74539b100eceef0e5abb9bc81b071c53802a005",
+  "note": "Wallet store (free names) emits no record events. Hovr store indexes the domain string, so topics hold keccak(name), not the name."
+ },
+ "validity": {
+  "wallet": "157680000",
+  "hovr": "157680000",
+  "meaningSeconds": "5 years"
+ }
+}
