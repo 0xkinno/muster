@@ -22,8 +22,11 @@ runs = 512
 
 [invariant]
 runs = 512
-depth = 64
+depth = 128
 fail_on_revert = false
+
+[lint]
+lint_on_build = false
 
 [fmt]
 line_length = 120

@@ -70,7 +70,9 @@ History for free names is not recoverable from chain, which is itself the reason
 
 ### 6. Can a wallet set a reverse default name it does not own?
 
-Not tested on mainnet yet (needs our own name owners, Phase 4). Observations so far: `resolve(address)` returned a name for 20 of 87 sampled owners and never the sampled name itself, so a reverse result is not evidence of ownership of a given name. The registries expose `setDefault(uint256,address,bool)`, which the metadata stores restrict to the registry. S9 is run with our own two wallets.
+No. Tested by simulated call on a fork of mainnet (nothing sent): `setDefault(uint256,address,bool)` on the registry reverts for an outsider and also for the name's own owner, so a wallet cannot set a default name. The default resolver's `resolve(address)` returned `testtest99.qie` for an owner of several names, which looks like the first name that address holds. Free names (registry B) have no reverse record at all: `resolve` returned an empty string for free-name owners. Of 87 sampled owners, 20 had a reverse name, and none of those equalled the name being checked.
+
+Two consequences. First, QIE's Snap design note says anyone can set a default name. On mainnet today that is not true, so the spoof that note warns about cannot be reproduced. Second, Muster does not depend on it: a reverse name is never used to decide a payout. S9 is run as a view-only check showing that an attacker wallet has no reverse name for the payee's name.
 
 ### 7. How does an expired name behave?
 

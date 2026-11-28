@@ -5,21 +5,21 @@ Phases from MUSTER_BUILD_INSTRUCTION Section 14. A box is ticked only when the w
 
 ## Phase 0. Repo, identity, guardrails
 - [ ] Create repo `0xkinno/muster` (public). `git config user.name "0xkinno"` and `user.email "<owner's GitHub noreply email>"`.
-- [ ] Add `.gitignore` (node_modules, out, cache, broadcast secrets, `.env*`, `reference/`).
-- [ ] Add `.claude/settings.json` with empty attribution, `.githooks/commit-msg`, and `.github/workflows/no-claude-attribution.yml` (Section 16). `git config core.hooksPath .githooks`.
-- [ ] Clone reference repos (Section 13) into `reference/`.
-- [ ] Write `RULES_EXTRACT.md` (Section 1 plus live FAQ answers via Playwright) and `reference/LANE_MAP.md` (re-run the GitHub search).
+- [x] Add `.gitignore` (node_modules, out, cache, broadcast secrets, `.env*`, `reference/`).
+- [x] Add `.claude/settings.json` with empty attribution, `.githooks/commit-msg`, and `.github/workflows/no-claude-attribution.yml` (Section 16). `git config core.hooksPath .githooks`.
+- [x] Clone reference repos (Section 13) into `reference/`.
+- [x] Write `RULES_EXTRACT.md` (Section 1 plus live FAQ answers via Playwright) and `reference/LANE_MAP.md` (re-run the GitHub search).
 
 ## Phase 1. Sponsor intel and platform probe (G1, G5)
-- [ ] `SPONSOR_INTEL.md` from Section 4 with links.
-- [ ] `scripts/probe.mjs`: chain id, block time, RPC 1 to 4 health, QUSDC decimals, QIEDEX `getAmountsIn` for 10 QUSDC, oracle `latestRoundData` and the max gap over the last 500 rounds, every QIE ID call in Section 4.3 against at least 5 known names (owner's names plus public ones found via the explorer), Blockscout ABI fetch for each QIE ID contract, event topics on QIE ID contracts.
-- [ ] `PLATFORM_PROBE.md` answering every question in 4.3 with the raw output file path. Decide the lens path (resolveMetadata vs resolveCurrency) from it.
+- [x] `SPONSOR_INTEL.md` from Section 4 with links.
+- [x] `scripts/probe.mjs`: chain id, block time, RPC 1 to 4 health, QUSDC decimals, QIEDEX `getAmountsIn` for 10 QUSDC, oracle `latestRoundData` and the max gap over the last 500 rounds, every QIE ID call in Section 4.3 against at least 5 known names (owner's names plus public ones found via the explorer), Blockscout ABI fetch for each QIE ID contract, event topics on QIE ID contracts.
+- [x] `PLATFORM_PROBE.md` answering every question in 4.3 with the raw output file path. Decide the lens path (resolveMetadata vs resolveCurrency) from it.
 - [ ] Tell the owner which `.qie` name type is on-chain (this drives Section 18 item 4).
 
 ## Phase 2. Contracts
-- [ ] Foundry project (`solc 0.8.24`, `evm_version = "shanghai"`, `via_ir = true`, fuzz 512).
-- [ ] `AddrParse`, `QieIdLens`, interfaces, `MusterPayroll` (Section 5.5), `NaivePayroll` fixture.
-- [ ] Unit, fuzz, invariant, fork tests (Section 5.6). `forge test` green, coverage report saved.
+- [x] Foundry project (`solc 0.8.24`, `evm_version = "shanghai"`, `via_ir = true`, fuzz 512).
+- [x] `AddrParse`, `QieIdLens`, interfaces, `MusterPayroll` (Section 5.5), `NaivePayroll` fixture.
+- [x] Unit, fuzz, invariant, fork tests (Section 5.6). `forge test` green, coverage report saved.
 - [ ] Opcode check script; gas per line measured; run size cap set from it.
 
 ## Phase 3. Local fork end to end
