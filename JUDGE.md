@@ -30,7 +30,7 @@ That reproduces scenarios S1 to S15 on a local fork of QIE Mainnet with no keys 
 | Criterion | Weight | Evidence |
 |---|---|---|
 | Innovation | 30% | QIE ID decides every payout inside the transaction; the seal, the hold and the payee's countersign. README "How it works", PROOF. |
-| Technical quality | 25% | 176 contract tests with fuzz, invariant and fork tests, 99% coverage of the main contract, no Cancun opcodes, WIRING, WALKTHROUGH. |
+| Technical quality | 25% | 196 contract tests with fuzz, invariant and fork tests, 99% coverage of the main contract, Slither with every result triaged, mutation testing at 99.3% (ASSURANCE), no Cancun opcodes, WIRING, WALKTHROUGH. |
 | User experience | 15% | The payer app, the payee view, held-pay screens, accessibility and layout gates, the guided tour. |
 | Mainnet integration | 15% | Deployed and verified, seven QIE components with file and line, fork tests against live QIE contracts. |
 | Business potential | 15% | Payroll repeats monthly; MILESTONES maps to QIE's traction types. |

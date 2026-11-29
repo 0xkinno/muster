@@ -112,5 +112,8 @@ facts.quality = {
   coverageLines: pct(/\|\s*([\d.]+)% \(\d+\/\d+\)\s*\|\s*[\d.]+%/), coverageBranches: (cov.split("|")[4] || "").trim().split("%")[0],
   runtimeBytes: 19529,
 };
+const slither = JSON.parse(fs.readFileSync(path.join(runsDir, "slither.json"), "utf8")).summary;
+const mutation = JSON.parse(fs.readFileSync(path.join(runsDir, "mutation.json"), "utf8")).summary;
+facts.assurance = { slither, mutation };
 fs.writeFileSync(path.join(ROOT, "docs/FACTS.json"), JSON.stringify(facts, null, 2));
 console.log(JSON.stringify(facts.mainnet.summary, null, 1));

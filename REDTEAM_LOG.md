@@ -17,6 +17,10 @@ Adversarial review of the deployed build, from the deployed URL only. Each round
 | Contract calls with a too-low gas estimate | Four transactions ran out of gas on mainnet | raw `eth_estimateGas` with a 30% margin |
 | QIE-funded run with a stale oracle | Locked in the UI with a sentence and reverts on chain | none needed |
 
+## Mutation round, 29 Nov 2026
+
+Ran `scripts/mutation.mjs` against `MusterPayroll.sol`. 22 of 140 mutants survived the first pass. Each exposed a gap in the tests (numeric reason codes, constructor address checks, an exact QIE-in limit, the swap path, a swap with escrow held, two events, a window boundary, a preview hash). Ten tests were added in `MusterRegression.t.sol` and 21 of the 22 died. The last is an equivalent mutant. The contract itself was not changed. Results: `docs/runs/mutation.json`.
+
 ## Rounds 1 to 5: five fresh reviewers on the deployed URL
 
 Rubric, ten-minute, QIE maintainer, verifier and skeptic personas, run on the live site only. Not yet run. Results will be recorded here, fixed, and repeated until a round finds nothing.

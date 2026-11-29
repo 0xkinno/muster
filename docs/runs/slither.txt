@@ -1,0 +1,75 @@
+Multiple frameworks detected: Foundry, solc, Solc-json. Using Foundry (highest priority). Use --compile-force-framework to override.
+'forge clean' running (wd: contracts)
+'forge config --json' running
+'forge build --build-info --deny never src/MusterPayroll.sol' running (wd: contracts)
+
+Detector: reentrancy-balance
+Reentrancy in MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324):
+	External call allowing reentrancy:
+	- router.swapETHForExactTokens{value: quoted}(total,path,address(this),deadline) (src/MusterPayroll.sol#317)
+	Balance read before the call:
+	- before = qusdc.balanceOf(address(this)) (src/MusterPayroll.sol#316)
+	Possible stale balance used after the call in a condition:
+	- qusdc.balanceOf(address(this)) - before != total (src/MusterPayroll.sol#318)
+		- stale variable `before`
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities
+
+Detector: divide-before-multiply
+MusterPayroll._qieBound(uint256,uint256) (src/MusterPayroll.sol#328-331) performs a multiplication on the result of a division:
+	- fair = (total * 1e20 + price - 1) / price (src/MusterPayroll.sol#329)
+	- (fair * (BPS + oracleSlackBps) + BPS - 1) / BPS (src/MusterPayroll.sol#330)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+
+Detector: uninitialized-local
+MusterPayroll._execute(address,string[],uint128[],bytes32).heldTotal (src/MusterPayroll.sol#355) is a local variable never initialized
+MusterPayroll._execute(address,string[],uint128[],bytes32).heldCount (src/MusterPayroll.sol#353) is a local variable never initialized
+MusterPayroll._execute(address,string[],uint128[],bytes32).paidTotal (src/MusterPayroll.sol#354) is a local variable never initialized
+MusterPayroll._execute(address,string[],uint128[],bytes32).paidCount (src/MusterPayroll.sol#352) is a local variable never initialized
+MusterPayroll.runStanding(bytes32).total (src/MusterPayroll.sol#567) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: unused-return
+MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324) ignores return value by (None,answer,None,updatedAt,None) = oracle.latestRoundData() (src/MusterPayroll.sol#302)
+MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324) ignores return value by router.swapETHForExactTokens{value: quoted}(total,path,address(this),deadline) (src/MusterPayroll.sol#317)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: reentrancy-benign
+Reentrancy in MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324):
+	External calls:
+	- router.swapETHForExactTokens{value: quoted}(total,path,address(this),deadline) (src/MusterPayroll.sol#317)
+	- Address.sendValue(address(msg.sender),change) (src/MusterPayroll.sol#321)
+	External calls sending eth:
+	- router.swapETHForExactTokens{value: quoted}(total,path,address(this),deadline) (src/MusterPayroll.sol#317)
+	State variables written after the call(s):
+	- _execute(msg.sender,names,amounts,runRef) (src/MusterPayroll.sol#323)
+		- _holds[id] = Hold({payer:payer,heldAt:nowTs,readyAt:nowTs + uint40(cooling(payer)),reason:reason,status:OPEN,amount:amount,sealedPayTo:sealedPayTo,observedPayTo:s.payTo,observedOwner:s.owner,nameKey:key,runRef:runRef}) (src/MusterPayroll.sol#402-414)
+	- _execute(msg.sender,names,amounts,runRef) (src/MusterPayroll.sol#323)
+		- feesAccrued += fee (src/MusterPayroll.sol#366)
+	- _execute(msg.sender,names,amounts,runRef) (src/MusterPayroll.sol#323)
+		- id = nextHoldId ++ (src/MusterPayroll.sol#400)
+	- _execute(msg.sender,names,amounts,runRef) (src/MusterPayroll.sol#323)
+		- totalHeld += heldTotal (src/MusterPayroll.sol#377)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+
+Detector: timestamp
+MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324) uses timestamp for comparisons
+	Dangerous comparisons:
+	- age > maxOracleAge (src/MusterPayroll.sol#305)
+	- block.timestamp > updatedAt (src/MusterPayroll.sol#304)
+MusterPayroll.reconfirm(uint256,string,address) (src/MusterPayroll.sol#441-454) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < h.readyAt (src/MusterPayroll.sol#444)
+MusterPayroll.runStanding(bytes32) (src/MusterPayroll.sol#544-574) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < st.nextAt (src/MusterPayroll.sol#548)
+	- block.timestamp >= slot + window (src/MusterPayroll.sol#560)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: naming-convention
+Function IQieDexRouter.WETH() (src/interfaces/IQieMarket.sol#15) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: unindexed-event-address
+Event MusterPayroll.FeeSet(uint16,address) (src/MusterPayroll.sol#184) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+src/MusterPayroll.sol analyzed (20 contracts with 102 detectors), 15 result(s) found

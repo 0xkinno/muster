@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const FACTS = JSON.parse(read("docs/FACTS.json"));
 if (!FACTS.mainnet) throw new Error("FACTS.json has no mainnet data. Run node scripts/facts.mjs first.");
-const m = FACTS.mainnet, S = m.summary, Q = FACTS.quality;
+const m = FACTS.mainnet, S = m.summary, Q = FACTS.quality, S_A = FACTS.assurance;
 const runsDir = path.join(ROOT, "docs/runs");
 const latest = (prefix) => { const f = fs.readdirSync(runsDir).filter((x) => x.startsWith(prefix)).sort().pop(); return f ? JSON.parse(fs.readFileSync(path.join(runsDir, f), "utf8")) : null; };
 const FIND = latest("findings-");
@@ -82,6 +82,7 @@ const tokens = {
   SCEN_RUN: S.scenariosRun, SCEN_MATCHED: S.scenariosMatched, TXS: S.transactions, REFUSALS: S.refusalsOnChain, MOVED: usdc(S.qusdcMovedUnits), GAS_QIE: Number(S.qieSpentOnGas).toFixed(4),
   RELEASE_S: b.legitimateChangesDelayed.releaseByCountersignSeconds, RECONFIRM_S: b.legitimateChangesDelayed.releaseByReconfirmSeconds,
   PAID_LINE_USD: usd(c.paidLine.usd), SEAL_USD: usd(c.seal.usd), HELD_USD: usd(c.heldLine.usd),
+  SL_N: S_A.slither.results, SL_H: S_A.slither.high, SL_M: S_A.slither.medium, SL_L: S_A.slither.low, SL_I: S_A.slither.informational, MUT_GEN: S_A.mutation.generated, MUT_TESTED: S_A.mutation.tested, MUT_FIRST: S_A.mutation.killedFirstPass, MUT_FIRST_PCT: S_A.mutation.scoreFirstPass, MUT_KILLED: S_A.mutation.killedFinal, MUT_PCT: S_A.mutation.scoreFinal, MUT_SURV: S_A.mutation.survivedFinal, MUT_TESTS_ADDED: S_A.mutation.testsAdded, MUT_GAPS: S_A.mutation.gapsFound,
   T_CONTRACT: Q.contractTests, T_OFFLINE: Q.contractTestsOffline, T_FORK: Q.forkTests, T_WEB: Q.webTests, T_E2E: Q.e2eChecks, T_GATES: Q.gateChecks, AXE: Q.axeViolations, LCP: Q.lcpMs, COV_L: Q.coverageLines, COV_B: Q.coverageBranches, SIZE_KB: (Q.runtimeBytes / 1024).toFixed(1),
   TABLE_SCENARIOS: T.scenarios, TABLE_REFUSALS: T.refusals, TABLE_ERRORS: T.errors, TABLE_COST: T.cost, TABLE_SURFACE: T.surface, TABLE_WONTDO: T.wontdo, FINDINGS_HEADLINE: T.fh,
   ORACLE_AGE_H: ((S.oracle.ageSecondsAtS11 ?? 0) / 3600).toFixed(1), S11_QIE: (Number(S.oracle.qieSpentOnSwap) / 1e18).toFixed(4),

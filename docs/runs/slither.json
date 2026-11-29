@@ -1,0 +1,136 @@
+{
+ "summary": {
+  "tool": "Slither 0.11.6",
+  "command": "slither src/MusterPayroll.sol --filter-paths \"node_modules|lib|test\"",
+  "detectors": 102,
+  "results": 15,
+  "high": 1,
+  "medium": 8,
+  "low": 4,
+  "informational": 2,
+  "exploitable": 0,
+  "contractChanged": false
+ },
+ "findings": [
+  {
+   "check": "reentrancy-balance",
+   "impact": "High",
+   "confidence": "Medium",
+   "where": "Reentrancy in MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324):",
+   "verdict": "not exploitable",
+   "reason": "payWithQie is nonReentrant, as is every other function that moves funds (pay, countersign, reconfirm, cancel, runStanding, withdrawFees). The router is an immutable set at deployment. The balance check compares the QUSDC received with the exact run total and reverts with TransferShort if anything differs, so it fails closed. Pinned by test_qieRunWorksWhileEscrowIsHeld, which runs the swap while escrow is held."
+  },
+  {
+   "check": "divide-before-multiply",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll._qieBound(uint256,uint256) (src/MusterPayroll.sol#328-331) performs a multiplication on the result of a division:",
+   "verdict": "by design",
+   "reason": "The oracle bound rounds up in both steps so the bound is never tighter than the oracle says. The extra precision loss is at most one wei of QIE. Pinned by the bound tests in MusterQie.t.sol."
+  },
+  {
+   "check": "uninitialized-local",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll._execute(address,string[],uint128[],bytes32).heldTotal (src/MusterPayroll.sol#355) is a local variable never initialized",
+   "verdict": "false positive",
+   "reason": "Counters and totals start at zero on purpose, which is the Solidity default. Declared without an initial value as a style choice."
+  },
+  {
+   "check": "uninitialized-local",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll._execute(address,string[],uint128[],bytes32).paidTotal (src/MusterPayroll.sol#354) is a local variable never initialized",
+   "verdict": "false positive",
+   "reason": "Counters and totals start at zero on purpose, which is the Solidity default. Declared without an initial value as a style choice."
+  },
+  {
+   "check": "uninitialized-local",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll._execute(address,string[],uint128[],bytes32).paidCount (src/MusterPayroll.sol#352) is a local variable never initialized",
+   "verdict": "false positive",
+   "reason": "Counters and totals start at zero on purpose, which is the Solidity default. Declared without an initial value as a style choice."
+  },
+  {
+   "check": "uninitialized-local",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll.runStanding(bytes32).total (src/MusterPayroll.sol#567) is a local variable never initialized",
+   "verdict": "false positive",
+   "reason": "Counters and totals start at zero on purpose, which is the Solidity default. Declared without an initial value as a style choice."
+  },
+  {
+   "check": "uninitialized-local",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll._execute(address,string[],uint128[],bytes32).heldCount (src/MusterPayroll.sol#353) is a local variable never initialized",
+   "verdict": "false positive",
+   "reason": "Counters and totals start at zero on purpose, which is the Solidity default. Declared without an initial value as a style choice."
+  },
+  {
+   "check": "unused-return",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324) ignores return value by (None,answer,No",
+   "verdict": "by design",
+   "reason": "Only the price and the update time are used from the oracle round. The router return value is ignored because the contract measures the QUSDC it actually received instead of trusting the return."
+  },
+  {
+   "check": "unused-return",
+   "impact": "Medium",
+   "confidence": "Medium",
+   "where": "MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324) ignores return value by router.swapETHF",
+   "verdict": "by design",
+   "reason": "Only the price and the update time are used from the oracle round. The router return value is ignored because the contract measures the QUSDC it actually received instead of trusting the return."
+  },
+  {
+   "check": "reentrancy-benign",
+   "impact": "Low",
+   "confidence": "Medium",
+   "where": "Reentrancy in MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324):",
+   "verdict": "not exploitable",
+   "reason": "Same function and same reasons: the state written after the swap is only reachable through the nonReentrant guard, and the swap target is the immutable QIEDEX router."
+  },
+  {
+   "check": "timestamp",
+   "impact": "Low",
+   "confidence": "Medium",
+   "where": "MusterPayroll.payWithQie(string[],uint128[],bytes32,uint256,uint256) (src/MusterPayroll.sol#293-324) uses timestamp for comparisons",
+   "verdict": "by design",
+   "reason": "Time is the point of these checks: the oracle staleness limit (12 hours), the cooling period (5 minutes to 7 days) and the standing window (up to 6 hours). A validator can shift a timestamp by seconds, which none of these limits depend on."
+  },
+  {
+   "check": "timestamp",
+   "impact": "Low",
+   "confidence": "Medium",
+   "where": "MusterPayroll.reconfirm(uint256,string,address) (src/MusterPayroll.sol#441-454) uses timestamp for comparisons",
+   "verdict": "by design",
+   "reason": "Time is the point of these checks: the oracle staleness limit (12 hours), the cooling period (5 minutes to 7 days) and the standing window (up to 6 hours). A validator can shift a timestamp by seconds, which none of these limits depend on."
+  },
+  {
+   "check": "timestamp",
+   "impact": "Low",
+   "confidence": "Medium",
+   "where": "MusterPayroll.runStanding(bytes32) (src/MusterPayroll.sol#544-574) uses timestamp for comparisons",
+   "verdict": "by design",
+   "reason": "Time is the point of these checks: the oracle staleness limit (12 hours), the cooling period (5 minutes to 7 days) and the standing window (up to 6 hours). A validator can shift a timestamp by seconds, which none of these limits depend on."
+  },
+  {
+   "check": "naming-convention",
+   "impact": "Informational",
+   "confidence": "High",
+   "where": "Function IQieDexRouter.WETH() (src/interfaces/IQieMarket.sol#15) is not in mixedCase",
+   "verdict": "informational",
+   "reason": "The interface function WETH() mirrors the router ABI exactly, so it has to keep that name."
+  },
+  {
+   "check": "unindexed-event-address",
+   "impact": "Informational",
+   "confidence": "High",
+   "where": "Event MusterPayroll.FeeSet(uint16,address) (src/MusterPayroll.sol#184) has address parameters but no indexed parameters",
+   "verdict": "informational",
+   "reason": "FeeSet carries a treasury address that is read from the event data. Changing it now would change deployed bytecode, which is verified on the explorer and frozen."
+  }
+ ]
+}

@@ -206,11 +206,16 @@ contract MockRegistry is IQieIdRegistry {
             a[1] = amountOut;
         }
 
-        function swapETHForExactTokens(uint256 amountOut, address[] calldata, address to, uint256)
+        address public lastPath0;
+        address public lastPath1;
+
+        function swapETHForExactTokens(uint256 amountOut, address[] calldata path, address to, uint256)
             external
             payable
             returns (uint256[] memory a)
         {
+            lastPath0 = path[0];
+            lastPath1 = path[1];
             uint256 need = (amountOut * rate) / 1e6;
             require(msg.value >= need, "INSUFFICIENT_INPUT");
             usdc.mint(to, amountOut);

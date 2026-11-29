@@ -26,10 +26,14 @@ Updated 2026-11-28. Deadline 23:59 CET on 30 November 2026.
 
 ## Waiting on the owner
 
-1. Add the GitHub Actions secret `KEEPER_KEY` (the key of the wallet that owns zcxhj66987.qie) so the hourly keeper can run the schedule unattended.
+1. Done: the GitHub Actions secret `KEEPER_KEY` is set and the hourly workflow runs. An unattended on-chain standing run has not been observed yet, so it stays under "built and tested, not observed" in the README. Also done: `DEMO_RELAY_KEY` is set on Vercel (Sensitive, Production) and the site redeployed, so the payday button on the Check page can relay.
 2. Done: the real QIE Wallet extension pass on mainnet, 7 transactions, recorded in `docs/EVIDENCE.md`.
 3. Real payees for traction: five to ten people with a `.qie` name, 0.01 to 0.05 QUSDC each.
 4. Done: demo video published at https://youtu.be/0FJ25VEJo_A, and the submission was made by the owner. Remaining: demo week.
+
+## Assurance, 29 Nov 2026
+
+Slither: 15 results, all triaged, none exploitable, contract unchanged. Mutation testing: 140 of 249 mutants, first pass 84.3%, nine gaps found, ten tests added, final 99.3% with one equivalent survivor. Contract tests now 196 (182 offline, 14 fork). Details in `docs/ASSURANCE.md`.
 
 ## Measured
 

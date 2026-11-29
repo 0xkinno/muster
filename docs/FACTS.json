@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T09:43:55.689Z",
+  "generatedAt": "2026-11-29T10:51:08.078Z",
   "note": "Written by scripts/facts.mjs from chain and run files. Never edited by hand.",
   "mainnet": {
     "network": "QIE Mainnet (chain 1990)",
@@ -562,8 +562,8 @@
     }
   },
   "quality": {
-    "contractTests": 186,
-    "contractTestsOffline": 172,
+    "contractTests": 196,
+    "contractTestsOffline": 182,
     "forkTests": 14,
     "contractTestsFailed": 0,
     "webTests": 23,
@@ -575,5 +575,37 @@
     "coverageLines": "99.23",
     "coverageBranches": "98.08",
     "runtimeBytes": 19529
+  },
+  "assurance": {
+    "slither": {
+      "tool": "Slither 0.11.6",
+      "command": "slither src/MusterPayroll.sol --filter-paths \"node_modules|lib|test\"",
+      "detectors": 102,
+      "results": 15,
+      "high": 1,
+      "medium": 8,
+      "low": 4,
+      "informational": 2,
+      "exploitable": 0,
+      "contractChanged": false
+    },
+    "mutation": {
+      "contract": "MusterPayroll.sol",
+      "tool": "scripts/mutation.mjs",
+      "settings": "fuzz 64, invariant 16",
+      "generated": 249,
+      "tested": 140,
+      "invalid": 0,
+      "killedFirstPass": 118,
+      "survivedFirstPass": 22,
+      "scoreFirstPass": 84.3,
+      "killedFinal": 139,
+      "survivedFinal": 1,
+      "equivalentSurvivors": 1,
+      "scoreFinal": 99.3,
+      "scoreExcludingEquivalent": 100,
+      "testsAdded": 10,
+      "gapsFound": 9
+    }
   }
 }

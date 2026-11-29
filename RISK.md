@@ -25,3 +25,5 @@ What can go wrong, what Muster does about it, and what it does not.
 - The invariant test keeps its own model of who may be paid and fails if a wallet ever holds QUSDC the rule did not give it, or if the contract balance differs from open holds plus fees.
 - Fuzz tests throw random bytes at the QIE ID reader and random strings at the address parser.
 - Fork tests run against the real QIE ID, QUSDC, QIEDEX and oracle contracts, including a five-year time jump for expiry.
+- Slither was run on `MusterPayroll.sol` and all 15 results were read: none is exploitable. The one rated high is a balance read around the QIEDEX swap, behind a reentrancy guard on an immutable router, and it fails closed. See [docs/ASSURANCE.md](docs/ASSURANCE.md).
+- Mutation testing found nine behaviours the first suite did not pin down, such as the numeric reason codes the web app decodes. Ten tests now cover them. This is not an independent audit, and Muster has not had one.

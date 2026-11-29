@@ -193,7 +193,7 @@ The hackathon publishes its weights. Where to look for each:
 | Criterion | Weight | Where to look |
 |---|---|---|
 | Innovation | 30% | QIE ID is the decision point of a payment, not a label shown next to an address. The payer's confirmation (the seal), a hold when a name moves, and the payee's own countersign form a closed human loop, the on-chain counterpart of the Verification of Payee check banks now run. See [How it works](#how-it-works) and the [proof against a naive contract](#proof-on-mainnet). |
-| Technical quality | 25% | {{T_CONTRACT}} contract tests (unit, fuzz, invariant, and {{T_FORK}} against live QIE contracts), {{COV_L}}% line and {{COV_B}}% branch coverage on the main contract, no Cancun opcodes, {{SIZE_KB}} KB. [Engineering you can check](#engineering-you-can-check). |
+| Technical quality | 25% | {{T_CONTRACT}} contract tests (unit, fuzz, invariant, and {{T_FORK}} against live QIE contracts), {{COV_L}}% line and {{COV_B}}% branch coverage on the main contract, Slither run with every result triaged, mutation testing at {{MUT_PCT}}%, no Cancun opcodes, {{SIZE_KB}} KB. [Engineering you can check](#engineering-you-can-check). |
 | User experience | 15% | One screen to run payroll, one tap for a payee to move pay, a held pay explained in one sentence, payslips and an accountant's file as outputs. {{T_E2E}} browser checks drive the real UI. {{T_GATES}} layout checks, {{AXE}} accessibility violations, largest paint {{LCP}} ms. |
 | Mainnet integration | 15% | Deployed and verified on QIE Mainnet. Seven QIE components, each doing a job, each with a file and line. Fork tests run against the live QIE ID, QUSDC, QIEDEX and oracle contracts. |
 | Business potential | 15% | Payroll repeats monthly by nature, so recurring users and monthly usage, two of QIE's own milestone types, are built in. Every payee needs a `.qie` name, so each run pulls people into QIE ID, QIE Wallet and QUSDC. [MILESTONES.md](MILESTONES.md). |
@@ -207,6 +207,8 @@ The site's own five criteria are covered in [JUDGE.md](JUDGE.md).
 | Contract tests | {{T_CONTRACT}} pass: {{T_OFFLINE}} unit, fuzz and invariant, {{T_FORK}} fork |
 | Invariant | the contract's QUSDC balance equals the open holds plus accrued fees, over 512 runs of 128 random actions |
 | Coverage, `MusterPayroll.sol` | {{COV_L}}% of lines, {{COV_B}}% of branches |
+| Static analysis, Slither | {{SL_N}} results ({{SL_H}} high, {{SL_M}} medium, {{SL_L}} low, {{SL_I}} informational), each read and triaged, none exploitable: [docs/ASSURANCE.md](docs/ASSURANCE.md) |
+| Mutation testing | {{MUT_TESTED}} of {{MUT_GEN}} mutants of the main contract. The first pass killed {{MUT_FIRST}} ({{MUT_FIRST_PCT}}%), showed {{MUT_GAPS}} gaps in the tests, and {{MUT_TESTS_ADDED}} new tests brought it to {{MUT_KILLED}} killed ({{MUT_PCT}}%). The {{MUT_SURV}} survivor is an equivalent mutant. |
 | Web unit tests | {{T_WEB}} pass |
 | Browser end to end, Playwright Chromium | {{T_E2E}} checks: add network, connect, seal, run, hold, reconfirm, countersign, cancel, QIE-funded run, standing payroll, downloads, disconnect, mobile |
 | Layout and accessibility gates | {{T_GATES}} checks across 7 viewports and 7 pages, {{AXE}} axe WCAG 2.2 AA violations |
@@ -270,7 +272,7 @@ Web app: `cd web && npm run dev`. Environment variables for deployment: `VITE_CH
 contracts/   Foundry project: MusterPayroll, JudgePayday, QieIdLens, tests, fork tests, deploy script
 web/         Vite, React, TypeScript, Tailwind, viem; api/ holds the serverless functions and the MCP door
 scripts/     probe, proof, facts, readme, gates, e2e, keeper, sweep, fork tooling
-docs/        EVIDENCE, PROOF, FINDINGS, WALKTHROUGH, WIRING, FACTS.json, recorded runs, screenshots
+docs/        EVIDENCE, PROOF, ASSURANCE, FINDINGS, WALKTHROUGH, WIRING, FACTS.json, recorded runs, screenshots
 ```
 
 ## Docs
