@@ -29,3 +29,7 @@ Try it from a terminal:
 curl -s https://muster-kinnoskis-projects.vercel.app/api/mcp -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_payee","arguments":{"name":"errmf334.qie"}}}'
 ```
+
+## QIE's own Wallet MCP, compared live
+
+The check page also asks QIE's Wallet MCP (`qie_resolve_name`) where the name points, through `/api/compare`, and shows whether it agrees with what Muster would seal. For some names the two disagree, because QIE's MCP reads the `qie` currency record and Muster reads the `evm` metadata first. The seal pins the answer, so a payer is protected either way.

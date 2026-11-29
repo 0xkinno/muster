@@ -22,7 +22,7 @@ Deadline: 23:59 CET, 30 November 2026. Submit at least two hours early. The comm
 |---|---|
 | GitHub repository | https://github.com/0xkinno/muster |
 | Live demo URL | https://muster-kinnoskis-projects.vercel.app |
-| Deployed contract address | `0xb59f49ed22d04336ed512f4225667a77d06813b6` |
+| Deployed contract address | `0xb59f49ed22d04336ed512f4225667a77d06813b6` (MusterPayroll). Also deployed and verified: JudgePayday, the capped demo float |
 | Track | 01 DeFi & Financial Infrastructure |
 | Project name | Muster |
 | One line | Stablecoin payroll paid to QIE ID names, held the moment a name changes hands. |

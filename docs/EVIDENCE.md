@@ -14,7 +14,7 @@ Claim by claim, with where to check it. Numbers come from `docs/FACTS.json`.
 | A QIE-funded run works inside the oracle bound | scenario S11: swapped 0.0595 QIE, oracle age 3.5 hours at the time |
 | Paying a line costs a fraction of a cent | $0.000017 per paid line, measured. [PROOF.md](PROOF.md) |
 | The contract has no Cancun opcodes | `scripts/check-opcodes.mjs`, run in CI and against the deployed bytecode |
-| The contract is tested | 176 tests, 99.23% line and 98.08% branch coverage on `MusterPayroll.sol` |
+| The contract is tested | 186 tests, 99.23% line and 98.08% branch coverage on `MusterPayroll.sol` |
 | The UI works end to end with a wallet | 44 Playwright checks, `scripts/e2e.mjs` |
 | The UI is accessible and responsive | 202 gate checks, 0 axe violations, `scripts/gates.mjs` |
 | Every contract function is reachable from the UI | [WIRING.md](WIRING.md) |

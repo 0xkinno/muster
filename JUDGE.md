@@ -5,6 +5,7 @@ How to evaluate Muster in sixty seconds, three minutes or ten, mapped to the pub
 ## Sixty seconds, no wallet
 
 1. Open [/check](https://muster-kinnoskis-projects.vercel.app/check). Type your own `.qie` name. You see its owner, its payout address, which record answered, and what Muster would seal, live from QIE Mainnet.
+1b. Tap **Pay 0.01 QUSDC to this name** on the card. A capped demo float pays the address your name shows, and you can open the transaction.
 2. Open [/proof](https://muster-kinnoskis-projects.vercel.app/proof). Find a run where some lines were paid and one was held.
 3. Open the held line's transaction on the explorer, then the countersign that released it.
 4. Read what the naive contract did on the same scenarios.

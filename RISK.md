@@ -17,6 +17,7 @@ What can go wrong, what Muster does about it, and what it does not.
 | Keeper key | It can only start a run inside the due window of a schedule the payer signed. It holds a little QIE for gas and no QUSDC. |
 | Stray QUSDC | QUSDC sent to the contract by mistake is not recoverable. There is deliberately no sweep function that could also reach held funds. |
 | Upgradeability | None. The contract cannot be changed after deployment. |
+| Demo float | `JudgePayday` is a separate, capped contract: 0.01 QUSDC per claim, 25 claims in total, one per name, so at most 0.25 QUSDC can ever leave. It pays the address QIE ID shows for the name, so the owner of the name receives it. A claim for someone else's name only pays that person. The relayer that submits claims holds gas and no QUSDC. It is a labelled demo and is not part of payroll. |
 | Wallet gas estimate | The real extension has been reported to drop the sender when it estimates gas, and the public RPC and viem both under-estimate contract calls.  Every write carries explicit gas from the app's own estimate. |
 
 ## Testing against these risks

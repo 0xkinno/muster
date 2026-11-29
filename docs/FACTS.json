@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T16:27:31.869Z",
+  "generatedAt": "2026-11-29T02:33:32.262Z",
   "note": "Written by scripts/facts.mjs from chain and run files. Never edited by hand.",
   "mainnet": {
     "network": "QIE Mainnet (chain 1990)",
@@ -562,8 +562,8 @@
     }
   },
   "quality": {
-    "contractTests": 176,
-    "contractTestsOffline": 162,
+    "contractTests": 186,
+    "contractTestsOffline": 172,
     "forkTests": 14,
     "contractTestsFailed": 0,
     "webTests": 23,
@@ -571,7 +571,7 @@
     "gateChecks": 202,
     "gateFailures": 0,
     "axeViolations": 0,
-    "lcpMs": 288,
+    "lcpMs": 912,
     "coverageLines": "99.23",
     "coverageBranches": "98.08",
     "runtimeBytes": 19529

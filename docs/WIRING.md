@@ -23,6 +23,7 @@ All writes go through one hook, `web/src/hooks/useTx.tsx`: simulate with the rea
 | `runStanding` | Standing payroll, "Run due slot now", and the keeper | `pages/App.tsx`, `scripts/keeper.mjs` | e2e: a due standing run paid; mainnet S12 |
 | `stopStanding` | Standing payroll, "Stop" | `pages/App.tsx` | e2e: standing payroll stops |
 | `holdOf`, `sealOf`, `standingOf`, `cooling`, `reverseClaim` | Holds, seal card, Standing, Cooling, MCP | `lib/reads.ts`, `api/mcp.ts` | e2e and MCP calls on mainnet |
+| `JudgePayday.claim` | Check a name, "Pay 0.01 QUSDC to this name", through the `/api/claim` relay | `components/SealCard.tsx`, `api/claim.ts` | claimed live on mainnet, 10 contract tests |
 | `pause`, `unpause`, `setFee`, `withdrawFees` | none by design: admin functions are not in the product UI | contract tests | 10 admin tests |
 
 ## Events
