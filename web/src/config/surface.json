@@ -47,11 +47,11 @@
   {
     "id": "mcp",
     "title": "QIE Wallet MCP",
-    "job": "Muster's own read-only MCP door gives the seal checks an agent needs before a human signs.",
+    "job": "The check page asks QIE's own Wallet MCP where a name points and compares it with Muster's answer, live. Muster also runs its own read-only MCP door for agents.",
     "status": "live",
-    "file": "web/api/mcp.ts",
-    "find": "check_payee",
-    "line": 12
+    "file": "web/api/compare.ts",
+    "find": "qie_resolve_name",
+    "line": 14
   },
   {
     "id": "explorer",

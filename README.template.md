@@ -29,7 +29,7 @@ The first three screens were captured on a local fork of QIE Mainnet running the
 
 ## The 25th, 16:40
 
-Thandi runs finance at a twelve person design studio in Cape Town. On the 25th she pays nine freelancers in five countries. At 16:40 a message arrives: *new wallet, pay me here.* Nothing about it looks wrong, and she wants the books closed before she leaves. Thandi and Tunde, her freelancer, are fictional. The problem is not.
+Thandi runs finance at a twelve person design studio in Cape Town. On the 25th she pays nine freelancers in five countries. At 16:40 a message arrives: *new wallet, pay me here.* Nothing about it looks wrong, and she wants the books closed before she leaves. The risk she faces is documented below.
 
 Today a person copies an address from a spreadsheet and hopes. In banking the fix already exists: payment providers in the euro area must now check a payee's name before money moves. Crypto payroll has nothing like it. Muster pays people by their QIE ID, and before any pay leaves, the contract asks the name: are you still who Thandi confirmed?
 
@@ -272,7 +272,6 @@ docs/        EVIDENCE, PROOF, FINDINGS, WALKTHROUGH, WIRING, FACTS.json, recorde
 - Built with AI assistance. The owner reviewed the code and can explain every function; see [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md). No model runs inside the product.
 - No prior Muster code existed. Libraries used: OpenZeppelin Contracts 5.1, forge-std, viem, React, Tailwind, Framer Motion.
 - QUSDC's issuer can burn tokens from any address, including Muster's escrow. QIE's admin key can rewrite any name record. Muster catches the second and discloses the first.
-- Thandi and Tunde are fictional.
 
 ## Licence
 

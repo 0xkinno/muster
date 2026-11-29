@@ -8,7 +8,7 @@ const rows = [
   { id: "qiedex", title: "QIEDEX", job: "Funds a run from QIE in the same transaction with an exact-output swap.", status: "live", file: "contracts/src/MusterPayroll.sol", find: "router.swapETHForExactTokens" },
   { id: "oracle", title: "QIE Oracle", job: "Bounds the swap and refuses a stale price. Payouts never read it.", status: "live", file: "contracts/src/MusterPayroll.sol", find: "oracle.latestRoundData()" },
   { id: "wallet", title: "QIE Wallet", job: "First wallet in the app: EIP-6963 discovery by rdns, add-network payload, gas estimate workaround.", status: "live", file: "web/src/hooks/useWallet.tsx", find: 'const QIE_RDNS' },
-  { id: "mcp", title: "QIE Wallet MCP", job: "Muster's own read-only MCP door gives the seal checks an agent needs before a human signs.", status: "live", file: "web/api/mcp.ts", find: "check_payee" },
+  { id: "mcp", title: "QIE Wallet MCP", job: "The check page asks QIE's own Wallet MCP where a name points and compares it with Muster's answer, live. Muster also runs its own read-only MCP door for agents.", status: "live", file: "web/api/compare.ts", find: "qie_resolve_name" },
   { id: "explorer", title: "QIE Explorer", job: "Source verified on Blockscout so judges can read it. Every transaction in the app links to it.", status: "live", file: "web/src/lib/chain.ts", find: "export const txUrl" },
 ];
 const out = rows.map((r) => {

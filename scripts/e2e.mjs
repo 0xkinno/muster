@@ -54,6 +54,17 @@ async function newPage(viewport) {
   page.on("pageerror", (e) => consoleErrors.push("PAGEERROR " + e.message.slice(0, 200)));
   return page;
 }
+/** README screenshot: every one is 1200 x 760, scrolled so the key card starts near the top. */
+async function shot(page, name, locator) {
+  const old = page.viewportSize();
+  await page.setViewportSize({ width: 1200, height: 760 });
+  await page.waitForTimeout(250);
+  await locator.evaluate((el) => { const y = el.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo(0, Math.max(0, y)); });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: path.join(shots, `readme-${name}.png`) });
+  await page.setViewportSize(old);
+  await page.waitForTimeout(250);
+}
 const sentLog = (page) => page.evaluate(() => window.__mock.state.sent);
 
 async function connect(page, who) {
@@ -123,7 +134,7 @@ try {
   const after = { A: await bal(ADDR.A), B: await bal(ADDR.B), K: await bal(ADDR.K) };
   check("run 1 paid every payee on chain", after.A - before.A === U && after.B - before.B === U && after.K - before.K === U);
   await page.getByRole("heading", { name: "Run receipt" }).waitFor();
-  await page.screenshot({ path: path.join(shots, "run-receipt.png") });
+  await shot(page, "run", page.getByRole("heading", { name: "Run receipt" }));
 
   // downloads
   for (const [label, ext] of [["Payslips (zip of PDFs)", ".zip"], ["CSV", ".csv"], ["pain.001 for your accountant's import", ".xml"]]) {
@@ -179,7 +190,7 @@ try {
   const typed = page.getByLabel(/last 4 characters/);
   await typed.fill(ADDR.B.slice(-4));
   check("reconfirm stays locked until cooling ends even with the right characters", await reconfirmBtn.isDisabled());
-  await page.screenshot({ path: path.join(shots, "held-pay.png") });
+  await shot(page, "held", page.getByRole("heading", { name: "Holds" }));
   // cooling over: move the chain and the browser clock forward 25 hours
   await mine(25 * 3600);
   await page.evaluate(() => { const d = Date.now() + 25 * 3600 * 1000; const R = Date; window.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(d); } static now() { return d + (performance.now() | 0) * 0; } }; });
@@ -207,6 +218,7 @@ try {
   await connect(page, "B"); // B holds the sealed address for this hold
   await page.getByRole("button", { name: "Move my pay to my new wallet" }).first().waitFor({ timeout: 30000 });
   check("payee sees the pay waiting for them", true);
+  await shot(page, "payee", page.getByRole("heading", { name: "Pay waiting for you" }));
   const k0 = await bal(ADDR.K);
   await page.getByRole("button", { name: "Move my pay to my new wallet" }).first().click();
   await sheetDone(page, "Released to the address your name shows now");
@@ -215,7 +227,6 @@ try {
   check("incoming pay is listed with a payslip", await page.getByRole("button", { name: "payslip" }).first().isVisible());
   const [slip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "payslip" }).first().click()]);
   check("payee payslip is a PDF", slip.suggestedFilename().endsWith(".pdf") && fs.readFileSync(await slip.path()).subarray(0, 4).toString() === "%PDF");
-  await page.screenshot({ path: path.join(shots, "payee-move-pay.png") });
 
   // public pay history
   await page.goto(URL_ + "/p/" + NAMES.B, { waitUntil: "networkidle" });

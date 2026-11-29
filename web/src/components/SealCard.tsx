@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Card } from "./Card";
 import { Addr } from "./ui";
@@ -55,6 +55,21 @@ function Row({ k, children }: { k: string; children: React.ReactNode }) {
   return (<div className="grid sm:grid-cols-[190px_1fr] gap-1 sm:gap-4 py-3 border-b border-ink/10 last:border-0"><dt className="caps">{k}</dt><dd className="min-w-0">{children}</dd></div>);
 }
 
+interface Compare { musterPayTo: string; qieMcpAddress: string | null; qieMcpRecord: string | null; agree: boolean | null }
+/** Asks QIE's own Wallet MCP, through our server, and compares. Hidden when the API is not reachable (local dev). */
+function McpRow({ name }: { name: string }) {
+  const [c, setC] = useState<Compare | null>(null);
+  useEffect(() => { let live = true; setC(null); fetch(`/api/compare?name=${encodeURIComponent(name)}`).then((r) => (r.ok ? r.json() : null)).then((j) => { if (live) setC(j); }).catch(() => {}); return () => { live = false; }; }, [name]);
+  if (!c || !c.qieMcpAddress) return null;
+  return (
+    <Row k="QIE Wallet MCP">
+      <Addr a={c.qieMcpAddress} /> <span className="text-slate text-sm">asked live, record {c.qieMcpRecord}</span>
+      {c.agree === true && <span className="chip chip-ok ml-2">agrees with Muster</span>}
+      {c.agree === false && <p className="text-sm text-seal mt-1">QIE's own Wallet MCP and Muster resolve this name to different addresses. A payer who sealed one of them is protected from the other: the seal pins the answer.</p>}
+    </Row>
+  );
+}
+
 export function SealCard({ r }: { r: Result }) {
   const v = r.v;
   const sealable = v.found && v.payTo !== "0x0000000000000000000000000000000000000000";
@@ -72,6 +87,7 @@ export function SealCard({ r }: { r: Result }) {
         {sealable && <Row k="Payout address"><Addr a={v.payTo} /> <span className="text-slate text-sm">from the {RECORD[v.source & 0x0f]}</span></Row>}
         {v.found && <Row k="Currency record">{v.currencyQie !== "0x0000000000000000000000000000000000000000" ? <Addr a={v.currencyQie} /> : <span className="text-slate">empty</span>}{v.split && <p className="text-sm text-seal mt-1">QIE's own tools disagree on this name: the Snap would pay one address and the Wallet MCP another. Muster pins the first.</p>}</Row>}
         {v.found && <Row k="Reverse name">{r.reverse ? <>{r.reverse} {r.reverseMatches ? <span className="chip chip-ok">matches</span> : <span className="chip chip-info">a claim, not proof</span>}</> : <span className="text-slate">none set</span>}</Row>}
+        {sealable && <McpRow name={v.normalized} />}
         {sealable && <Row k="What Muster would seal">The owner, the payout address and the source record above. On every payday the contract reads them again and compares.</Row>}
       </dl>
       {sealable && <div className="mt-4"><Link to="/app" className="btn btn-secondary">Add to a payroll</Link></div>}

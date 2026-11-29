@@ -63,7 +63,7 @@ export default function Landing() {
               ["With Muster", "She pays by name. The contract reads the name on QIE ID and compares it with what she confirmed. A changed name is held. The real Tunde can release it with one tap from his old wallet."],
             ].map(([t, b], i) => (<Reveal key={t} delay={i * 0.08}><Card className="h-full"><h3 className="text-xl">{t}</h3><p className="mt-2 text-slate">{b}</p></Card></Reveal>))}
           </div>
-          <p className="text-sm text-slate mt-4">Thandi and Tunde are fictional. The facts behind them are not:</p>
+          <p className="text-sm text-slate mt-4">The risk Thandi faces is documented:</p>
           <ul className="mt-2 flex flex-wrap gap-2">{SOURCES.map((s) => (<li key={s.u}><a className="chip chip-info hover:shadow-glow" href={s.u} target="_blank" rel="noreferrer">{s.t}</a></li>))}</ul>
         </div>
       </section>
