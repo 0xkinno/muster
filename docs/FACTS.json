@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:33:32.262Z",
+  "generatedAt": "2026-11-29T09:43:55.689Z",
   "note": "Written by scripts/facts.mjs from chain and run files. Never edited by hand.",
   "mainnet": {
     "network": "QIE Mainnet (chain 1990)",
@@ -501,12 +501,12 @@
       "qusdcMovedUnits": "250000",
       "qieSpentOnGas": "0.006932",
       "chain": {
-        "runs": 7,
-        "paidLines": 11,
-        "holds": 4,
-        "changedHolds": 3,
-        "released": 2,
-        "refunded": 2,
+        "runs": 11,
+        "paidLines": 20,
+        "holds": 7,
+        "changedHolds": 6,
+        "released": 4,
+        "refunded": 3,
         "paidToChangedName": 0,
         "peoplePaid": 3,
         "organicPayees": 0

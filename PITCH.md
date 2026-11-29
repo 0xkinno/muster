@@ -37,4 +37,4 @@ Open Proof. "Fifteen scenarios on mainnet, each run twice, once through Muster a
 
 ## Fallback
 
-A recorded run of the same four steps, captured from the live site, kept as `docs/screenshots` and the demo video. If the wallet or the RPC fails live, play the recording and open the explorer transactions from Proof.
+A recorded run of the same four steps, captured from the live site, kept as `docs/screenshots` and the demo video at https://youtu.be/0FJ25VEJo_A. If the wallet or the RPC fails live, play the recording and open the explorer transactions from Proof.

@@ -219,7 +219,7 @@ The browser test uses a mock QIE Wallet announced over EIP-6963 that reproduces 
 | Tier | What |
 |---|---|
 | **Observed on QIE Mainnet** | Seal, pay by name, hold on a changed record, countersign, reconfirm after cooling, cancel with exact refund, refusal of a non-sealed countersign, a moved name and an early reconfirm, an unresolvable name at seal, an unsealed payer, a QIE-funded run through QIEDEX inside the oracle bound, a standing run triggered by a keeper wallet |
-| **Built and tested, not observed on mainnet** | A name changing owner (QIE ID has no transfer, so it is modelled on a fork and in unit tests), an expired free name, a malformed record, a stale oracle refusal, the real QIE Wallet extension pass, an unattended keeper run from GitHub Actions |
+| **Built and tested, not observed on mainnet** | A name changing owner (QIE ID has no transfer, so it is modelled on a fork and in unit tests), an expired free name, a malformed record, a stale oracle refusal, an unattended keeper run from GitHub Actions |
 | **Deliberately absent** | QIE Pass, any server that holds funds or decides anything, upgradeable contracts, a fee (set to zero, capped at 0.5%), AI in the product, a payout gated by a price feed, name transfer |
 
 ## Recovery

@@ -12,7 +12,7 @@ Deadline: 23:59 CET, 30 November 2026. Submit at least two hours early. The comm
 | open-source smart contracts | `contracts/` in the public repository, MIT licence |
 | live public app | https://muster-kinnoskis-projects.vercel.app |
 | public repository | https://github.com/0xkinno/muster |
-| demo video | under four minutes, linked from the README |
+| demo video | 2:50, https://youtu.be/0FJ25VEJo_A, linked from the README |
 | documentation | README, docs/, JUDGE, WALKTHROUGH, WIRING, RISK, PROOF, EVIDENCE |
 | team presentation | PITCH.md, with a recorded fallback |
 
@@ -34,7 +34,7 @@ Muster pays freelancers in QUSDC by their .qie names. At payout the contract rea
 ## Pre-submit checks
 
 - [ ] Real QIE Wallet pass recorded in EVIDENCE
-- [ ] Video uploaded and linked in `docs/links.json`, README regenerated
+- [x] Video uploaded (https://youtu.be/0FJ25VEJo_A) and linked in `docs/links.json`, README regenerated
 - [ ] `node scripts/facts.mjs && node scripts/readme.mjs --check`
 - [ ] CI green on the tagged commit
 - [ ] Live site and `/api/stats` answer

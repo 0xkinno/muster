@@ -24,6 +24,6 @@ Claim by claim, with where to check it. Numbers come from `docs/FACTS.json`.
 
 | Item | Status |
 |---|---|
-| Real QIE Wallet extension pass on mainnet: connect, add network, seal, run, hold, countersign, reconfirm, cancel | pending, hashes to be added here |
+| Real QIE Wallet extension pass on mainnet: connect, add network, seal, run, hold, countersign, reconfirm, cancel | done on 29 Nov 2026 in the real QIE Wallet extension, all 7 transactions succeeded: [pay](https://mainnet.qie.digital/tx/0x35b2acc31cec92311621fd0256a160e5cd6d1a2ff3ce415d775dce8a95cd6b59), [pay](https://mainnet.qie.digital/tx/0x066b823bdc848b78851487c5831f9235157ab3adc04ea696aebe1dc9404884a8), [countersign](https://mainnet.qie.digital/tx/0x394a4d0c8cd267aaf1c33941ae54eed7edac6375455a4f2531f4ebc2bb09497e), [pay](https://mainnet.qie.digital/tx/0x4e691e163bd61053e09184ecaa5a08839b2034b410bc79933d8ac1ea0ff22363), [cancel](https://mainnet.qie.digital/tx/0xe2845094d31baf7d3b5ab3a9328cd5e8a9e80886c8ccc5c4b6dc45da5e9787da), [pay](https://mainnet.qie.digital/tx/0xbfce12ea6eed00e6699e9117c417268c93c6dde3e7cce581c2738f6185818331), [reconfirm](https://mainnet.qie.digital/tx/0xc7dcb7e44fe410da285309adecdeb3b30fc904bfc2f9cd9188407f3e6687abdd). Screenshots and the machine record: `docs/media/wallet-pass/`, `docs/runs/wallet-pass-2026-11-29.json` |
 | Unattended standing run from the GitHub Actions keeper | pending the `KEEPER_KEY` repository secret |
 | Real payees paid once each (traction) | pending |

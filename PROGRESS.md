@@ -27,9 +27,9 @@ Updated 2026-11-28. Deadline 23:59 CET on 30 November 2026.
 ## Waiting on the owner
 
 1. Add the GitHub Actions secret `KEEPER_KEY` (the key of the wallet that owns zcxhj66987.qie) so the hourly keeper can run the schedule unattended.
-2. The real QIE Wallet extension pass on mainnet (checklist in `docs/EVIDENCE.md`), with the transaction hashes.
+2. Done: the real QIE Wallet extension pass on mainnet, 7 transactions, recorded in `docs/EVIDENCE.md`.
 3. Real payees for traction: five to ten people with a `.qie` name, 0.01 to 0.05 QUSDC each.
-4. Video voice, the launch post text, and the final submission click. The submit page needs the email one-time code.
+4. Done: demo video published at https://youtu.be/0FJ25VEJo_A, and the submission was made by the owner. Remaining: demo week.
 
 ## Measured
 
