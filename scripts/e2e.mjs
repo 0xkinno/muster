@@ -40,6 +40,17 @@ for (const [who, name] of [["A", NAMES.A], ["B", NAMES.B], ["K", NAMES.C]]) {
   await write(w, { address: QIE.STORE_FREE, abi: storeWriteAbi, functionName: "addMetadata", args: [name, ["evm"], [ADDR[who]]] });
 }
 
+// The live QIE oracle can be older than 12 hours (its gaps reach 117 hours), which would make the success path of a
+// QIE funded run depend on the day. On the fork a fresh feed is installed, so the test is deterministic. The real feed
+// is proven on mainnet in S11, and the stale refusal is still asserted below after the clock moves.
+{
+  const mockOracle = JSON.parse(fs.readFileSync(path.join(ROOT, "contracts/out/Mocks.sol/MockOracle.json"), "utf8")).deployedBytecode.object;
+  await pub.request({ method: "anvil_setCode", params: [QIE.ORACLE, mockOracle] });
+  const now = Number((await pub.getBlock()).timestamp);
+  const w = await impersonate(ADDR.P);
+  await write(w, { address: QIE.ORACLE, abi: [{ type: "function", name: "set", stateMutability: "nonpayable", inputs: [{ type: "int256" }, { type: "uint256" }], outputs: [] }], functionName: "set", args: [16_000_000n, BigInt(now)] });
+}
+
 const browser = await chromium.launch();
 const mockSrc = fs.readFileSync(path.join(ROOT, "scripts/lib/mock-wallet.js"), "utf8");
 const consoleErrors = [];
@@ -48,6 +59,7 @@ let lastPage = null;
 async function newPage(viewport) {
   const ctx = await browser.newContext({ viewport, acceptDownloads: true, deviceScaleFactor: 1 });
   await ctx.addInitScript(mockSrc);
+  await ctx.route("**/api/**", (r) => r.fulfill({ status: 404, body: "" })); // the serverless API exists only on the deployed site
   const page = await ctx.newPage();
   lastPage = page;
   page.on("console", (m) => { if (m.type() === "error" && !/favicon|Failed to load resource: the server responded with a status of 404/.test(m.text())) consoleErrors.push(m.text().slice(0, 200)); });
@@ -273,6 +285,7 @@ try {
 
   // no QIE Wallet installed: the missing wallet state
   const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx3.route("**/api/**", (r) => r.fulfill({ status: 404, body: "" }));
   const page3 = await ctx3.newPage();
   await page3.goto(URL_ + "/app", { waitUntil: "networkidle" });
   await page3.getByRole("button", { name: "Connect wallet" }).first().click();

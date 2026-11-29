@@ -32,5 +32,13 @@
     "maxOracleAgeSeconds": 43200,
     "oracleSlackBps": 300,
     "maxLines": 50
+  },
+  "payday": {
+    "address": "0x7ada24294b55e5d15137a95680382d9ac7b0f7dc",
+    "deployBlock": 12247726,
+    "deployTx": "0x84c89ee08ef92a9a8a988c679c19234cbe4c7220dc8bb2f74850cf0c52276b0d",
+    "owner": "0x17143B7Ae050E4Ce5cf29bAF1ECE770B6C5Cc90C",
+    "amountUnits": 10000,
+    "maxClaims": 25
   }
 }

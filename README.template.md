@@ -19,11 +19,16 @@ Muster pays freelancers in QUSDC by their `.qie` names. Before any pay leaves, t
 
 ## See it
 
-| The payer runs payroll | A changed name is held |
-|---|---|
-| ![Run receipt](docs/screenshots/run-receipt.png) | ![Held pay](docs/screenshots/held-pay.png) |
-| **The payee moves their pay in one tap** | **Check any name, no wallet** |
-| ![Payee view](docs/screenshots/payee-move-pay.png) | ![Seal card](docs/screenshots/seal-card.png) |
+<table>
+  <tr>
+    <td width="50%"><b>The payer runs payroll</b><br><img src="docs/screenshots/readme-run.png" alt="The run receipt after a payroll run" width="100%"></td>
+    <td width="50%"><b>A changed name is held</b><br><img src="docs/screenshots/readme-held.png" alt="A held pay with the sealed and observed addresses side by side" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>The payee moves their pay in one tap</b><br><img src="docs/screenshots/readme-payee.png" alt="The payee view with pay waiting to be moved" width="100%"></td>
+    <td width="50%"><b>Check any name, no wallet</b><br><img src="docs/screenshots/readme-seal.png" alt="The seal card for a .qie name, read live from QIE Mainnet" width="100%"></td>
+  </tr>
+</table>
 
 The first three screens were captured on a local fork of QIE Mainnet running the same contracts. The fourth is live from mainnet.
 
@@ -61,8 +66,13 @@ A payroll run also produces what an accountant already uses: a payslip PDF for e
 | Open the recorded runs and every transaction | [/proof]({{LIVE}}/proof) |
 | Open a refused transaction on the explorer and read the revert | [Refusals](#refusals-on-the-explorer) |
 | Read the verified contract | [Explorer](https://mainnet.qie.digital/address/{{MUSTER}}) |
+| Get a real 0.01 QUSDC to your own name from the capped demo float | [/check]({{LIVE}}/check), then "Pay 0.01 QUSDC to this name" ([Payday for judges](#payday-for-judges)) |
 | Reproduce every scenario on a local fork, no keys, no money | `make proof-local` ([Run it](#run-it)) |
 | Ask the read-only MCP door whether a payee still checks out | [`/api/mcp`]({{LIVE}}/api/mcp) |
+
+## Payday for judges
+
+A small demo float lets anyone feel the product with their own name. On the check page, tap **Pay 0.01 QUSDC to this name**. [`JudgePayday`](https://mainnet.qie.digital/address/{{PAYDAY}}) reads your name on QIE ID and pays whatever address it shows right now, so the person who owns the name is the one who receives it. It is permissionless, one claim per name, 25 claims in total, 0.01 QUSDC each: at most 0.25 QUSDC can ever leave. A relayer that holds only gas submits the call, so no server holds funds. It is a labelled demo, not part of payroll.
 
 ## How it works
 
@@ -257,7 +267,7 @@ Web app: `cd web && npm run dev`. Environment variables for deployment: `VITE_CH
 ## Repository map
 
 ```
-contracts/   Foundry project: MusterPayroll, QieIdLens, tests, fork tests, deploy script
+contracts/   Foundry project: MusterPayroll, JudgePayday, QieIdLens, tests, fork tests, deploy script
 web/         Vite, React, TypeScript, Tailwind, viem; api/ holds the serverless functions and the MCP door
 scripts/     probe, proof, facts, readme, gates, e2e, keeper, sweep, fork tooling
 docs/        EVIDENCE, PROOF, FINDINGS, WALKTHROUGH, WIRING, FACTS.json, recorded runs, screenshots

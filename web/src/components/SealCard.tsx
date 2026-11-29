@@ -70,6 +70,30 @@ function McpRow({ name }: { name: string }) {
   );
 }
 
+/** The capped demo float: pays 0.01 QUSDC to the address this name shows. Hidden when the API is not reachable. */
+function PaydayRow({ name }: { name: string }) {
+  const [left, setLeft] = useState<number | null>(null);
+  const [state, setState] = useState<{ busy: boolean; msg?: string; ok?: boolean; tx?: string }>({ busy: false });
+  useEffect(() => { fetch("/api/claim").then((r) => (r.ok ? r.json() : null)).then((j) => j && setLeft(j.claimsLeft)).catch(() => {}); }, []);
+  if (left === null) return null;
+  async function go() {
+    setState({ busy: true });
+    try {
+      const r = await fetch("/api/claim", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name }) });
+      const j = await r.json();
+      if (r.ok) { setLeft(j.claimsLeft); setState({ busy: false, ok: true, tx: j.explorer, msg: "Paid. 0.01 QUSDC went to the address this name shows." }); }
+      else setState({ busy: false, ok: false, msg: j.error ?? "That did not work." });
+    } catch { setState({ busy: false, ok: false, msg: "The demo float could not be reached." }); }
+  }
+  return (
+    <Row k="Demo payday">
+      <p className="text-sm text-slate">A capped demo float pays 0.01 QUSDC, once per name, to the address this name shows. {left} of 25 left.</p>
+      <button className="btn btn-secondary mt-2" disabled={state.busy || left === 0 || state.ok === true} onClick={go}>{state.busy ? "Sending" : "Pay 0.01 QUSDC to this name"}</button>
+      {state.msg && <p role="status" className={`text-sm mt-2 ${state.ok ? "text-verdigris" : "text-seal"}`}>{state.msg} {state.tx && <a className="underline text-iris" href={state.tx} target="_blank" rel="noreferrer">View the transaction</a>}</p>}
+    </Row>
+  );
+}
+
 export function SealCard({ r }: { r: Result }) {
   const v = r.v;
   const sealable = v.found && v.payTo !== "0x0000000000000000000000000000000000000000";
@@ -88,6 +112,7 @@ export function SealCard({ r }: { r: Result }) {
         {v.found && <Row k="Currency record">{v.currencyQie !== "0x0000000000000000000000000000000000000000" ? <Addr a={v.currencyQie} /> : <span className="text-slate">empty</span>}{v.split && <p className="text-sm text-seal mt-1">QIE's own tools disagree on this name: the Snap would pay one address and the Wallet MCP another. Muster pins the first.</p>}</Row>}
         {v.found && <Row k="Reverse name">{r.reverse ? <>{r.reverse} {r.reverseMatches ? <span className="chip chip-ok">matches</span> : <span className="chip chip-info">a claim, not proof</span>}</> : <span className="text-slate">none set</span>}</Row>}
         {sealable && <McpRow name={v.normalized} />}
+        {sealable && <PaydayRow name={v.normalized} />}
         {sealable && <Row k="What Muster would seal">The owner, the payout address and the source record above. On every payday the contract reads them again and compares.</Row>}
       </dl>
       {sealable && <div className="mt-4"><Link to="/app" className="btn btn-secondary">Add to a payroll</Link></div>}

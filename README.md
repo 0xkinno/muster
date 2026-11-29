@@ -19,17 +19,22 @@ Muster pays freelancers in QUSDC by their `.qie` names. Before any pay leaves, t
 
 ## See it
 
-| The payer runs payroll | A changed name is held |
-|---|---|
-| ![Run receipt](docs/screenshots/run-receipt.png) | ![Held pay](docs/screenshots/held-pay.png) |
-| **The payee moves their pay in one tap** | **Check any name, no wallet** |
-| ![Payee view](docs/screenshots/payee-move-pay.png) | ![Seal card](docs/screenshots/seal-card.png) |
+<table>
+  <tr>
+    <td width="50%"><b>The payer runs payroll</b><br><img src="docs/screenshots/readme-run.png" alt="The run receipt after a payroll run" width="100%"></td>
+    <td width="50%"><b>A changed name is held</b><br><img src="docs/screenshots/readme-held.png" alt="A held pay with the sealed and observed addresses side by side" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>The payee moves their pay in one tap</b><br><img src="docs/screenshots/readme-payee.png" alt="The payee view with pay waiting to be moved" width="100%"></td>
+    <td width="50%"><b>Check any name, no wallet</b><br><img src="docs/screenshots/readme-seal.png" alt="The seal card for a .qie name, read live from QIE Mainnet" width="100%"></td>
+  </tr>
+</table>
 
 The first three screens were captured on a local fork of QIE Mainnet running the same contracts. The fourth is live from mainnet.
 
 ## The 25th, 16:40
 
-Thandi runs finance at a twelve person design studio in Cape Town. On the 25th she pays nine freelancers in five countries. At 16:40 a message arrives: *new wallet, pay me here.* Nothing about it looks wrong, and she wants the books closed before she leaves. Thandi and Tunde, her freelancer, are fictional. The problem is not.
+Thandi runs finance at a twelve person design studio in Cape Town. On the 25th she pays nine freelancers in five countries. At 16:40 a message arrives: *new wallet, pay me here.* Nothing about it looks wrong, and she wants the books closed before she leaves. The risk she faces is documented below.
 
 Today a person copies an address from a spreadsheet and hopes. In banking the fix already exists: payment providers in the euro area must now check a payee's name before money moves. Crypto payroll has nothing like it. Muster pays people by their QIE ID, and before any pay leaves, the contract asks the name: are you still who Thandi confirmed?
 
@@ -70,8 +75,13 @@ A payroll run also produces what an accountant already uses: a payslip PDF for e
 | Open the recorded runs and every transaction | [/proof](https://muster-kinnoskis-projects.vercel.app/proof) |
 | Open a refused transaction on the explorer and read the revert | [Refusals](#refusals-on-the-explorer) |
 | Read the verified contract | [Explorer](https://mainnet.qie.digital/address/0xb59f49ed22d04336ed512f4225667a77d06813b6) |
+| Get a real 0.01 QUSDC to your own name from the capped demo float | [/check](https://muster-kinnoskis-projects.vercel.app/check), then "Pay 0.01 QUSDC to this name" ([Payday for judges](#payday-for-judges)) |
 | Reproduce every scenario on a local fork, no keys, no money | `make proof-local` ([Run it](#run-it)) |
 | Ask the read-only MCP door whether a payee still checks out | [`/api/mcp`](https://muster-kinnoskis-projects.vercel.app/api/mcp) |
+
+## Payday for judges
+
+A small demo float lets anyone feel the product with their own name. On the check page, tap **Pay 0.01 QUSDC to this name**. [`JudgePayday`](https://mainnet.qie.digital/address/0x7ada24294b55e5d15137a95680382d9ac7b0f7dc) reads your name on QIE ID and pays whatever address it shows right now, so the person who owns the name is the one who receives it. It is permissionless, one claim per name, 25 claims in total, 0.01 QUSDC each: at most 0.25 QUSDC can ever leave. A relayer that holds only gas submits the call, so no server holds funds. It is a labelled demo, not part of payroll.
 
 ## How it works
 
@@ -158,7 +168,7 @@ The whole idea in one picture: the contract compares two reads of the same name.
 | QIEDEX | Funds a run from QIE in the same transaction with an exact-output swap. | [MusterPayroll.sol:317](https://github.com/0xkinno/muster/blob/main/contracts/src/MusterPayroll.sol#L317) | live |
 | QIE Oracle | Bounds the swap and refuses a stale price. Payouts never read it. | [MusterPayroll.sol:302](https://github.com/0xkinno/muster/blob/main/contracts/src/MusterPayroll.sol#L302) | live |
 | QIE Wallet | First wallet in the app: EIP-6963 discovery by rdns, add-network payload, gas estimate workaround. | [useWallet.tsx:10](https://github.com/0xkinno/muster/blob/main/web/src/hooks/useWallet.tsx#L10) | live |
-| QIE Wallet MCP | Muster's own read-only MCP door gives the seal checks an agent needs before a human signs. | [mcp.ts:12](https://github.com/0xkinno/muster/blob/main/web/api/mcp.ts#L12) | live |
+| QIE Wallet MCP | The check page asks QIE's own Wallet MCP where a name points and compares it with Muster's answer, live. Muster also runs its own read-only MCP door for agents. | [compare.ts:14](https://github.com/0xkinno/muster/blob/main/web/api/compare.ts#L14) | live |
 | QIE Explorer | Source verified on Blockscout so judges can read it. Every transaction in the app links to it. | [chain.ts:28](https://github.com/0xkinno/muster/blob/main/web/src/lib/chain.ts#L28) | live |
 
 **Not used, so not claimed:** QIE Pass. It has no public contract or API that a third party can read.
@@ -305,7 +315,7 @@ Web app: `cd web && npm run dev`. Environment variables for deployment: `VITE_CH
 ## Repository map
 
 ```
-contracts/   Foundry project: MusterPayroll, QieIdLens, tests, fork tests, deploy script
+contracts/   Foundry project: MusterPayroll, JudgePayday, QieIdLens, tests, fork tests, deploy script
 web/         Vite, React, TypeScript, Tailwind, viem; api/ holds the serverless functions and the MCP door
 scripts/     probe, proof, facts, readme, gates, e2e, keeper, sweep, fork tooling
 docs/        EVIDENCE, PROOF, FINDINGS, WALKTHROUGH, WIRING, FACTS.json, recorded runs, screenshots
@@ -320,7 +330,6 @@ docs/        EVIDENCE, PROOF, FINDINGS, WALKTHROUGH, WIRING, FACTS.json, recorde
 - Built with AI assistance. The owner reviewed the code and can explain every function; see [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md). No model runs inside the product.
 - No prior Muster code existed. Libraries used: OpenZeppelin Contracts 5.1, forge-std, viem, React, Tailwind, Framer Motion.
 - QUSDC's issuer can burn tokens from any address, including Muster's escrow. QIE's admin key can rewrite any name record. Muster catches the second and discloses the first.
-- Thandi and Tunde are fictional.
 
 ## Licence
 

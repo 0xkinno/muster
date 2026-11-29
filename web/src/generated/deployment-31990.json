@@ -1,12 +1,12 @@
 {
   "chainId": 31990,
   "network": "QIE Mainnet fork (local)",
-  "muster": "0x27a71f5d3da1109b91e3435931092990d5c70a44",
-  "naive": "0x08806336be8915f1d7ffcd5430bc8a1bc2ead986",
+  "muster": "0x7ada24294b55e5d15137a95680382d9ac7b0f7dc",
+  "naive": "0x8db66925967adf6e5fa79447e8a4d19509906f69",
   "owner": "0x17143B7Ae050E4Ce5cf29bAF1ECE770B6C5Cc90C",
-  "deployBlock": 12237637,
-  "deployTx": "0x259cbbe61de1fde75f488f11172d87c93a6c5b7a331400a113a805ad3316b71b",
-  "naiveTx": "0x329e0f454ada3c08bf54b0cf06eb5a4249de327cd0005d061a15adcca584642d",
+  "deployBlock": 12247721,
+  "deployTx": "0xd06c089cd8d3b4e5dcb66972a7d14de397bbc00e86cb1c8356424db8f5d61c90",
+  "naiveTx": "0x336ba62d9b7e1593136e7d3f8c5daadf7c6c1088b8afe8aaf5bf79623e801d11",
   "deployGas": {
     "muster": "4360492",
     "naive": "1203814"

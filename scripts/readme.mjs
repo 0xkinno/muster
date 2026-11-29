@@ -73,7 +73,9 @@ T.wontdo = ["| Muster will not | How it is enforced |", "|---|---|",
   `| Let a keeper do anything but start a run you signed | ${line("contracts/src/MusterPayroll.sol", "function runStanding")} takes only an id |`].join("\n");
 T.fh = FIND ? `Of ${FIND.scanned.toLocaleString("en-US")} public QIE ID names read on mainnet (${FIND.scannedPaid} paid, ${FIND.scannedFree.toLocaleString("en-US")} free), ${FIND.q1.onlyCurrencyRecord} (${pct(FIND.q1.onlyCurrencyRecord, FIND.scanned)}) have only the mint-time currency record, so QIE's Snap and QIE's Wallet MCP can return different addresses for them. ${FIND.q4.namesWhosePayoutRecordChangedAtLeastOnce} of the ${FIND.q4.namesWithAnEvent} paid names with a record event had their payout record changed at least once. Free-name records leave no event at all, so for them no history can be recovered from the chain.` : "";
 
+const DEP = JSON.parse(read("contracts/deployments/1990.json"));
 const tokens = {
+  PAYDAY: DEP.payday?.address ?? "", PAYDAY_SHORT: short(DEP.payday?.address ?? ""),
   LIVE: LINKS.live, VIDEO: LINKS.video, MUSTER: m.muster, NAIVE: m.naive, MUSTER_SHORT: short(m.muster), DEPLOY_TX: `${EXP}/tx/${m.deployTx}`,
   RUNS: S.chain.runs, PAID_LINES: S.chain.paidLines, HOLDS: S.chain.holds, CHANGED_HOLDS: S.chain.changedHolds, RELEASED: S.chain.released, REFUNDED: S.chain.refunded, PAID_TO_CHANGED: S.chain.paidToChangedName,
   PEOPLE: S.chain.peoplePaid, ORGANIC: S.chain.organicPayees,
